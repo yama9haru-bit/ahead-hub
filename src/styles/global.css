@@ -651,6 +651,28 @@ h4 {
   line-height: 1.65;
 }
 
+.activity-summary-list li {
+  display: block;
+  padding: 0;
+}
+
+.activity-summary-list li > a {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 12px;
+  padding: 15px 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  transition: color var(--ease), transform var(--ease);
+}
+
+.activity-summary-list li > a:hover,
+.activity-summary-list li > a:focus-visible {
+  color: var(--text);
+  transform: translateX(3px);
+}
+
 .activity-rhythm-label {
   padding-top: 2px;
   color: var(--cyan);
@@ -1273,6 +1295,19 @@ h4 {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   line-height: 1.55;
+}
+
+.earn-learn-note {
+  max-width: 800px;
+  margin-top: 35px;
+  padding: 15px 18px;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
 }
 
 .activity-quote,
@@ -1927,6 +1962,11 @@ h4 {
   }
 
   .activity-rhythm-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .activity-summary-list li > a {
     grid-template-columns: 1fr;
     gap: 4px;
   }

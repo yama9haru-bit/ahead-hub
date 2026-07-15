@@ -4,17 +4,37 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const reports = (await getCollection('reports')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const latestReports = reports.slice(0, 3);
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date).replaceAll('/', '.');
 ---
 
 <Layout title="活動報告" description="AHEADの総会や活動の記録。学び、話し合い、次の一歩を決めるプロセスを公開します。">
   <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">REPORTS / ACTIVITY LOG</span>
-      <h1 class="page-title">学び、話し合い、<span class="gradient-text">前へ進む。</span></h1>
-      <p class="lead">AHEADの活動を、個人名を載せずに記録しています。コミュニティの動きと、次の実験が生まれるまで。</p>
-      <div class="page-hero-meta"><span>OPEN LOG</span><span>SHARE THE PROCESS</span></div>
+    <div class="container hero-grid page-hero-grid">
+      <div class="page-hero-copy">
+        <span class="eyebrow">REPORTS / ACTIVITY LOG</span>
+        <h1 class="page-title">学び、話し合い、<span class="gradient-text">前へ進む。</span></h1>
+        <p class="lead">AHEADの活動を、個人名を載せずに記録しています。コミュニティの動きと、次の実験が生まれるまで。</p>
+        <div class="page-hero-meta"><span>OPEN LOG</span><span>SHARE THE PROCESS</span></div>
+      </div>
+      <aside class="activity-card rhythm-card" aria-labelledby="reports-latest-title">
+        <div class="activity-header">
+          <span class="activity-live"><i aria-hidden="true"></i>LATEST</span>
+          <span>REPORTS</span>
+        </div>
+        <h2 id="reports-latest-title">最新の活動報告</h2>
+        <ul class="activity-rhythm-list activity-summary-list">
+          {latestReports.map((report) => (
+            <li>
+              <a class="activity-summary-link" href={`${base}reports/${report.id}`}>
+                <time class="activity-rhythm-label" datetime={report.data.date.toISOString()}>{formatDate(report.data.date)}</time>
+                <span>{report.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </div>
   </section>
 

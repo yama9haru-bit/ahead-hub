@@ -1,14 +1,31 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <Layout title="メンバー" description="AHEADのロール体系とAI活用Lv体系を紹介します。動き方に合わせて学び、次の人へ知を渡します。">
   <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">MEMBERS / SYSTEM</span>
-      <h1 class="page-title">動き方に合わせて、<span class="gradient-text">次のレベルへ。</span></h1>
-      <p class="lead">AHEADでは、情報を得る人から、実践し、教える人まで。それぞれの現在地と動き方に合ったロール・Lvで成長を捉えます。</p>
-      <div class="page-hero-meta"><span>ROLE</span><span>LEVEL</span><span>FORWARD</span></div>
+    <div class="container hero-grid page-hero-grid">
+      <div class="page-hero-copy">
+        <span class="eyebrow">MEMBERS / SYSTEM</span>
+        <h1 class="page-title">動き方に合わせて、<span class="gradient-text">次のレベルへ。</span></h1>
+        <p class="lead">AHEADでは、情報を得る人から、実践し、教える人まで。それぞれの現在地と動き方に合ったロール・Lvで成長を捉えます。</p>
+        <div class="page-hero-meta"><span>ROLE</span><span>LEVEL</span><span>FORWARD</span></div>
+      </div>
+      <aside class="activity-card rhythm-card" aria-labelledby="member-mix-title">
+        <div class="activity-header">
+          <span class="activity-live"><i aria-hidden="true"></i>MEMBER MIX</span>
+          <span>AHEAD / PEOPLE</span>
+        </div>
+        <h2 id="member-mix-title">メンバーの構成</h2>
+        <ul class="activity-rhythm-list">
+          <li><span class="activity-rhythm-label">BASE</span><span>京都大学を中心に活動</span></li>
+          <li><span class="activity-rhythm-label">CAMPUS</span><span>東京大学ほか複数大学から参加</span></li>
+          <li><span class="activity-rhythm-label">MIX</span><span>学部・学年さまざま</span></li>
+          <li><span class="activity-rhythm-label">EARN</span><span>AIで稼ぐ学生も複数在籍</span></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
@@ -20,14 +37,6 @@ import Layout from '../layouts/Layout.astro';
           <span class="section-kicker">01 / AI USAGE LEVEL</span>
           <h2 class="section-title">AI活用 Lv1 → Lv3</h2>
           <p class="section-intro">目標は、全員がLv2になり、Lv3の人が生まれること。聞くだけから始めて、AIを自分の仕事に組み込み、やがて誰かに渡せる力へ。</p>
-        </div>
-      </div>
-      <div class="member-composition-panel">
-        <p class="member-composition">京都大学を中心に、東京大学をはじめとする複数大学の学生が活動中。学部も学年もさまざま。</p>
-        <div class="member-composition-tags" aria-label="メンバー構成">
-          <span>京大を中心に活動</span>
-          <span>東大など他大学からも参加</span>
-          <span>学年・学部ミックス</span>
         </div>
       </div>
       <blockquote class="focus-quote member-quote">
@@ -57,6 +66,7 @@ import Layout from '../layouts/Layout.astro';
           <div class="level-track" aria-label="Lv3"><i></i><i></i><i></i></div>
         </article>
       </div>
+      <p class="earn-learn-note">AIをスキルにしてインターンや個人事業で稼ぐ学生も複数在籍。その傍らで学習にも効果的にAIを使い、そのベストプラクティスをコミュニティで共有しています。</p>
     </div>
   </section>
 
@@ -91,6 +101,36 @@ import Layout from '../layouts/Layout.astro';
           <h3><span>Top</span>トップ</h3>
           <p>Lv3でAHEADを牽引する人。新しい技術を実装し、コミュニティの未来と外との接点をつくります。</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-chapter message-section">
+    <div class="container message-layout">
+      <div class="message-heading">
+        <span class="eyebrow">MESSAGE</span>
+        <h2 class="section-title">代表メッセージ</h2>
+      </div>
+      <div class="message-content">
+        <blockquote class="message-quote">
+          <p>できるできないじゃない。やるかやらないか。</p>
+        </blockquote>
+        <p class="message-body">AIは、一日の半分を一緒に過ごす相棒です。それでも毎日「すごい」と「よくわからない」の両方に出会います。だからこそ、一人で試行錯誤するより、仲間と共有しながら先へ進む場所が必要だと思い、AHEADを立ち上げました。AIをまだ使いこなせていない人を助けたい。相談できる相手を増やしたい。人類皆AI友達——本気でそう思っています。</p>
+        <div class="message-signature">
+          <strong>山尾陽飛(やまお はると / maomao)</strong>
+          <span>京都大学 認知科学専攻・AHEAD代表</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-band">
+        <span class="section-kicker">NEXT / JOIN</span>
+        <h2>あなたの一歩が、誰かの最短距離になる。</h2>
+        <p>学年も専門も問いません。まずは興味のあることを聞かせてください。</p>
+        <a class="button" href={`${base}join`}>ようこそ、AHEADへ <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
