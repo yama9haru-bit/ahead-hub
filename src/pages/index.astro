@@ -13,33 +13,71 @@ const formatDate = (date: Date) =>
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">AHEAD / STUDENT AI COMMUNITY</span>
-        <h1 class="display">AIを武器に、仲間と学び、<span>差をつけ、</span>稼げるようになる。</h1>
+        <span class="eyebrow">STUDENT AI COMMUNITY</span>
+        <h1 class="display">AIを武器に、<span>仲間と学び、差をつけ、</span>稼げるようになる。</h1>
         <p class="lead">人間の知性とAIをつなぎ、仲間とともに、一歩先へ進む学生コミュニティ。学びを加速し、作って、共有して、次の挑戦へ進もう。</p>
         <div class="hero-actions">
-          <a class="button" href={`${base}join`}>ようこそ、AHEADへ <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href={`${base}activities`}>活動を見る <span aria-hidden="true">→</span></a>
+          <a class="button" href={`${base}join`}>参加する <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href={`${base}reports`}>活動を見る <span aria-hidden="true">→</span></a>
         </div>
         <p class="hero-note">AI + Head = 知。先を行く。</p>
       </div>
 
       <div class="hero-visual" aria-label="人間の知性とAI、仲間とのつながりを表す装飾" role="img">
-        <div class="visual-label"><span>HUMAN <strong>×</strong> AI</span><span>FORWARD <span aria-hidden="true">→</span></span></div>
-        <div class="hero-diagram" aria-hidden="true">
-          <div class="diagram-head"><span class="diagram-nodes"></span><span class="diagram-line"></span></div>
-          <div class="diagram-arrow">→</div>
-          <div class="diagram-word">AHEAD</div>
-          <div class="diagram-network"></div>
-        </div>
-        <div class="visual-footer"><span>LEARN <strong>→</strong> MAKE <strong>→</strong> MOVE</span><span>01 / 01</span></div>
+        <div class="visual-label"><span>HUMAN <strong>×</strong> AI</span><span>MOVE AHEAD</span></div>
+        <div class="visual-hub"><span class="visual-hub-word">AHEAD</span></div>
+        <div class="visual-node visual-node-one">LEARN</div>
+        <div class="visual-node visual-node-two">MAKE</div>
+        <div class="visual-node visual-node-three">SHARE</div>
+        <div class="visual-footer"><span>LEARN <strong>→</strong> MAKE <strong>→</strong> SHARE</span><span>AI + HEAD</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section-sm">
+  <section class="stats-wrap" aria-label="AHEADの活動リズム">
     <div class="container">
-      <div class="mission-panel">
-        <p class="mission-quote">AIを、<span>学びの加速装置</span>に。</p>
+      <div class="stats-bar">
+        <div class="stat-item"><strong class="stat-value">週1</strong><span class="stat-label">オンライン<br />勉強会</span></div>
+        <div class="stat-item"><strong class="stat-value">月1</strong><span class="stat-label">対面イベント<br />京都 / 大阪</span></div>
+        <div class="stat-item"><strong class="stat-value">毎週</strong><span class="stat-label">Discordで<br />AIログ共有</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities">
+    <div class="container">
+      <div class="section-heading-row">
+        <div class="section-heading">
+          <span class="section-kicker">WHAT WE DO</span>
+          <h2 class="section-title">AHEADでできること</h2>
+          <p class="section-intro">学びを受け取るだけで終わらせず、仲間と試し、実用につなげる。AIを使いこなすための小さな一歩を重ねます。</p>
+        </div>
+        <a class="text-link" href={`${base}about`}>AHEADを知る <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-index">LEARN / 学ぶ</span>
+          <h3>知るだけで終わらせず、使ってみる。</h3>
+          <p>週1回のオンライン勉強会やAI活用の共有を通じて、情報を受け取るだけではない学びをつくります。</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">MAKE / 作る</span>
+          <h3>課題を分解し、手を動かして形にする。</h3>
+          <p>プロンプト道場やハンズオンで、AIと一緒に小さなプロダクトや仕組みを作り、うまくいかないことも共有します。</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">EARN / 稼ぐ</span>
+          <h3>学びを、実社会の価値創出へ。</h3>
+          <p>AIを学業や日常の加速装置として使い、仲間・スキル・実績を、インターンや事業など次の挑戦につなげます。</p>
+        </article>
+      </div>
+
+      <div class="mission-panel home-mission">
+        <div>
+          <span class="section-kicker">OUR MISSION</span>
+          <p class="mission-quote">AIを、<span>学びの加速装置</span>に。</p>
+        </div>
         <div>
           <p class="mission-copy">AHEADは、AIを武器にする仲間が集まり、学び、差をつけ、稼げるようになる場所です。</p>
           <p class="mission-copy">大学での学業や日常の探究から始めて、インターンや事業といった実社会での価値創出へ。小さな実験を共有しながら、挑戦できる量を増やしていきます。</p>
@@ -48,51 +86,50 @@ const formatDate = (date: Date) =>
     </div>
   </section>
 
-  <section class="section" id="about">
+  <section class="section-sm">
     <div class="container">
       <div class="section-heading-row">
         <div class="section-heading">
-          <span class="section-kicker">01 / ABOUT</span>
-          <h2 class="section-title">AHEADとは</h2>
-          <p class="section-intro">学年も専門も問わず、AI初心者から中級者まで。全国の大学生がオンライン中心でつながり、学びを行動に変える場所です。</p>
+          <span class="section-kicker">THE ROADMAP</span>
+          <h2 class="section-title">Lv1から、次の実践へ。</h2>
+          <p class="section-intro">一直線に進むための試験ではなく、次に何を試すかを見つけるためのロードマップです。</p>
         </div>
-        <a class="text-link" href={`${base}about`}>AHEADを知る <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={`${base}members`}>Lv体系を見る <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="info-grid">
-        <article class="info-card">
-          <span class="card-index">01 / ORIGIN</span>
-          <h3>AI + Head = 知</h3>
-          <p>AIと人の頭脳が結びついて知になる。「先を行く」と「知性・思考」を重ねた名前です。</p>
+
+      <div class="roadmap">
+        <article class="roadmap-step">
+          <span class="roadmap-index">Lv1</span>
+          <div><h3>Chat形式のAI利用</h3><p>聞く、頼むから始めて、AIとの対話を楽しみながら効率化を感じる。</p></div>
         </article>
-        <article class="info-card">
-          <span class="card-index">02 / VALUE</span>
-          <h3>仲間・差別化・実用</h3>
-          <p>出会った仲間と挑戦し、AIスキルで差をつけ、学業や日常のタスクを効率化する。</p>
+        <article class="roadmap-step">
+          <span class="roadmap-index">Lv2</span>
+          <div><h3>プロダクト化・自動化</h3><p>AIを自分の仕事に組み込み、繰り返し作業を仕組みに変える。</p></div>
         </article>
-        <article class="info-card">
-          <span class="card-index">03 / CULTURE</span>
-          <h3>雑でも出す。共有して磨く。</h3>
-          <p>初心者の質問を軽んじず、完璧主義より公開主義。AIログやプロンプトも積極的に共有します。</p>
+        <article class="roadmap-step">
+          <span class="roadmap-index">Lv3</span>
+          <div><h3>AIネイティブ・Top Runner</h3><p>新しい技術を試し、価値を生み、誰かに使い方を教えられる。</p></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section-sm">
+  <section class="section" id="reports">
     <div class="container">
       <div class="section-heading-row">
         <div class="section-heading">
-          <span class="section-kicker">02 / LATEST REPORTS</span>
-          <h2 class="section-title">活動の記録</h2>
+          <span class="section-kicker">LATEST ACTIVITY</span>
+          <h2 class="section-title">最新の活動報告</h2>
           <p class="section-intro">学び、話し合い、次の一歩を決める。AHEADの日々をレポートで残しています。</p>
         </div>
         <a class="text-link" href={`${base}reports`}>すべてのReports <span aria-hidden="true">↗</span></a>
       </div>
+
       <div class="report-grid">
         {latestReports.map((report, index) => (
-          <article class="article-card">
-            <span class="article-card-number">0{index + 1} / REPORT</span>
-            <div class="article-meta"><time datetime={report.data.date.toISOString()}>{formatDate(report.data.date)}</time></div>
+          <article class="feature-card report-card">
+            <span class="feature-index">REPORT / 0{index + 1}</span>
+            <time class="report-date" datetime={report.data.date.toISOString()}>{formatDate(report.data.date)}</time>
             <h3>{report.data.title}</h3>
             <p>{report.data.description}</p>
             <a class="text-link" href={`${base}reports/${report.id}`}>レポートを読む <span aria-hidden="true">↗</span></a>
@@ -105,7 +142,7 @@ const formatDate = (date: Date) =>
   <section class="section-sm">
     <div class="container">
       <div class="cta-band">
-        <span class="section-kicker">03 / START HERE</span>
+        <span class="section-kicker">START HERE</span>
         <h2>まずは、触ってみよう。</h2>
         <p>AIは使った人だけが強くなる。あなたの一歩が、誰かの最短距離になる。</p>
         <a class="button" href={`${base}join`}>参加の流れを見る <span aria-hidden="true">↗</span></a>

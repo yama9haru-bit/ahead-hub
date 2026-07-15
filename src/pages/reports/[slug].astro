@@ -18,15 +18,17 @@ const formatDate = (date: Date) =>
 ---
 
 <Layout title={report.data.title} description={report.data.description}>
-  <section class="section">
-    <div class="container article-layout">
-      <aside class="article-aside">
-        <a class="back-link" href={`${base}reports`}><span aria-hidden="true">←</span> Reports一覧に戻る</a>
-        <span class="article-label">REPORT / ACTIVITY LOG</span>
-        <h1>{report.data.title}</h1>
-        <time class="article-date" datetime={report.data.date.toISOString()}>{formatDate(report.data.date)}</time>
-        <p class="article-description">{report.data.description}</p>
-      </aside>
+  <section class="page-hero page-hero-article">
+    <div class="container">
+      <a class="back-link" href={`${base}reports`}><span aria-hidden="true">←</span> Reports一覧に戻る</a>
+      <span class="eyebrow">REPORT / ACTIVITY LOG</span>
+      <h1 class="page-title">{report.data.title}</h1>
+      <time class="article-date" datetime={report.data.date.toISOString()}>{formatDate(report.data.date)}</time>
+      <p class="lead">{report.data.description}</p>
+    </div>
+  </section>
+  <section class="section article-section">
+    <div class="container">
       <article class="article-body">
         <Content />
       </article>
