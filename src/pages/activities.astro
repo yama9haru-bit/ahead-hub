@@ -2,15 +2,34 @@
 import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const rhythmItems = [
+  { label: 'WEEKLY', text: '週1 オンラインAI勉強会' },
+  { label: 'DAILY', text: 'Discord #ai-log で発見を共有' },
+  { label: 'MONTHLY', text: '月1 対面イベント(京都・大阪)' },
+];
 ---
 
 <Layout title="活動" description="AHEADのプロンプト道場、ハンズオン、論文スキミングなど、学びを行動に変える活動を紹介します。">
   <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">ACTIVITIES</span>
-      <h1 class="page-title">まずは、<span class="gradient-text">触ってみよう。</span></h1>
-      <p class="lead">課題を分解し、AIに触れ、作って、共有する。小さな実験を重ねながら、AIを使いこなす「型」を身体化します。</p>
-      <div class="page-hero-meta"><span>LEARN</span><span>MAKE</span><span>SHARE</span></div>
+    <div class="container hero-grid page-hero-grid">
+      <div class="page-hero-copy">
+        <span class="eyebrow">ACTIVITIES</span>
+        <h1 class="page-title">まずは、<span class="gradient-text">触ってみよう。</span></h1>
+        <p class="lead">課題を分解し、AIに触れ、作って、共有する。小さな実験を重ねながら、AIを使いこなす「型」を身体化します。</p>
+        <div class="page-hero-meta"><span>LEARN</span><span>MAKE</span><span>SHARE</span></div>
+      </div>
+      <aside class="activity-card rhythm-card" aria-labelledby="activity-rhythm-title">
+        <div class="activity-header">
+          <span class="activity-live"><i aria-hidden="true"></i>ACTIVITY RHYTHM</span>
+          <span>OPEN LOOP</span>
+        </div>
+        <h2 id="activity-rhythm-title">活動のリズム</h2>
+        <ul class="activity-rhythm-list">
+          {rhythmItems.map((item) => (
+            <li><span class="activity-rhythm-label">{item.label}</span><span>{item.text}</span></li>
+          ))}
+        </ul>
+      </aside>
     </div>
   </section>
 

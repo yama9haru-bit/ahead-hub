@@ -14,6 +14,10 @@ npm run dev
 npm run build
 ```
 
+## SNS・連絡先を追加する
+
+SNS・連絡先の追加は `src/site.config.mjs` の1ファイル編集だけで行えます。`socials` に `{ label, url }` を追加するとヘッダーとフッターにリンクが表示され、`discordInviteUrl` と `contactEmail` に値を入れると参加リンクとメールアドレスが表示されます。値が `null` の項目は準備中の文面が表示されます。
+
 ## 変更箇所
 
 - 色・レイアウト・レスポンシブ調整: `src/styles/global.css`

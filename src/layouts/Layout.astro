@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/inter/wght.css';
 import '../styles/global.css';
+import { siteConfig } from '../site.config.mjs';
 
 interface Props {
   title?: string;
@@ -8,12 +9,12 @@ interface Props {
 }
 
 const {
-  title = 'AHEAD',
-  description = '人間の知性とAIをつなぎ、仲間とともに、一歩先へ進む学生AIコミュニティ。',
+  title = siteConfig.name,
+  description = siteConfig.tagline,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const fullTitle = title === 'AHEAD' ? 'AHEAD — 学生AIコミュニティ' : `${title} | AHEAD`;
+const fullTitle = title === siteConfig.name ? `${siteConfig.name} — 学生AIコミュニティ` : `${title} | ${siteConfig.name}`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
 
 const navItems = [
@@ -47,7 +48,7 @@ const isCurrent = (path: string) => {
       <div class="container header-inner">
         <a class="brand" href={base} aria-label="AHEAD ホーム">
           <span class="brand-symbol" aria-hidden="true">A</span>
-          <span class="brand-word">AHEAD</span>
+          <span class="brand-word">{siteConfig.name}</span>
         </a>
 
         <nav class="site-nav" aria-label="メインナビゲーション">
@@ -62,7 +63,16 @@ const isCurrent = (path: string) => {
           ))}
         </nav>
 
-        <a class="header-cta" href={`${base}join`}>参加する <span aria-hidden="true">↗</span></a>
+        <div class="header-actions">
+          {siteConfig.socials.length > 0 && (
+            <div class="header-socials" aria-label="SNSリンク">
+              {siteConfig.socials.map((social) => (
+                <a class="social-link" href={social.url} target="_blank" rel="noreferrer">{social.label}</a>
+              ))}
+            </div>
+          )}
+          <a class="header-cta" href={`${base}join`}>参加する <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </header>
 
@@ -75,9 +85,9 @@ const isCurrent = (path: string) => {
         <div>
           <a class="brand footer-brand" href={base} aria-label="AHEAD ホーム">
             <span class="brand-symbol" aria-hidden="true">A</span>
-            <span class="brand-word">AHEAD</span>
+            <span class="brand-word">{siteConfig.name}</span>
           </a>
-          <p class="footer-copy">人間の知性とAIをつなぎ、<br />仲間とともに、一歩先へ。</p>
+          <p class="footer-copy">{siteConfig.tagline}</p>
         </div>
         <div class="footer-links" aria-label="フッターナビゲーション">
           <a href={`${base}about`}>AHEADとは</a>
@@ -89,6 +99,13 @@ const isCurrent = (path: string) => {
         </div>
         <div class="footer-aside">
           <span class="footer-status"><span class="status-dot" aria-hidden="true"></span>STUDENT AI COMMUNITY</span>
+          {siteConfig.socials.length > 0 && (
+            <div class="footer-socials" aria-label="SNSリンク">
+              {siteConfig.socials.map((social) => (
+                <a class="social-link" href={social.url} target="_blank" rel="noreferrer">{social.label}</a>
+              ))}
+            </div>
+          )}
           <p>AI + Head = 知</p>
           <p class="footer-year">© {new Date().getFullYear()} AHEAD</p>
         </div>
