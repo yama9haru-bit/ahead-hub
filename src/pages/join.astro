@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Layout title="参加する" description="AHEADへの参加の流れ。AI初心者から中級者まで、学年や専門を問わず参加できます。">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">JOIN AHEAD</span>
+      <h1 class="page-title">ようこそ、<span class="gradient-text">AHEADへ。</span></h1>
+      <p class="lead">学年も専門も不問。AI初心者から中級者まで、まずはフラットにお話ししましょう。興味の近い「型」から、小さく始められます。</p>
+      <div class="page-hero-meta"><span>BEGIN SMALL</span><span>SHARE OFTEN</span><span>MOVE AHEAD</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split-label">01 / FLOW<strong>参加の流れ</strong></div>
+      <div>
+        <p class="section-intro">参加に必要なのは、少しの関心だけ。うまくいったことも、いかなかったことも、仲間と共有しながら進みます。</p>
+        <ol class="number-list">
+          <li><span class="number">01</span><span><strong>エントリー</strong><span>関心のある分野を聞かせてください。まずはフラットにお話しするだけでも大丈夫です。</span></span></li>
+          <li><span class="number">02</span><span><strong>コミュニティに参加</strong><span>案内を受け取ったら、コミュニティに合流。最初の自己紹介から始めます。</span></span></li>
+          <li><span class="number">03</span><span><strong>最初の実験</strong><span>あなたの興味に近い「型」から、小さなAI活用を試してみます。</span></span></li>
+          <li><span class="number">04</span><span><strong>共有</strong><span>うまくいったこと、いかなかったことを気軽に投げる。誰かが一緒に磨いてくれます。</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="mission-panel">
+        <div>
+          <span class="section-kicker">02 / FOR YOU</span>
+          <p class="mission-quote">AIを、<span>一人で抱えない。</span></p>
+        </div>
+        <div>
+          <p class="mission-copy">AHEADは、AIを使いこなす仲間と出会い、学びを共有し、挑戦の速度を上げるための学生AIコミュニティです。</p>
+          <p class="mission-copy">まずは月1回のイベント参加、週1回のAIコミュニティへの投稿から。学び・Tips・質問、どんな内容でも構いません。</p>
+          <div class="hero-actions"><a class="button" href={`${base}contact`}>お問い合わせへ <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-band">
+        <span class="section-kicker">ONE STEP AHEAD</span>
+        <h2>AIは使った人だけが強くなる。</h2>
+        <p>あなたの一歩が、誰かの最短距離になる。興味のあることから始めましょう。</p>
+        <a class="button" href={`${base}activities`}>活動を見る <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Layout>

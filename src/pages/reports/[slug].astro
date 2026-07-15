@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const reports = await getCollection('reports');
+  return reports.map((report) => ({
+    params: { slug: report.id },
+    props: { report },
+  }));
+}
+
+const { report } = Astro.props;
+const { Content } = await render(report);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+---
+
+<Layout title={report.data.title} description={report.data.description}>
+  <section class="section">
+    <div class="container article-layout">
+      <aside class="article-aside">
+        <a class="back-link" href={`${base}reports`}><span aria-hidden="true">←</span> Reports一覧に戻る</a>
+        <span class="article-label">REPORT / ACTIVITY LOG</span>
+        <h1>{report.data.title}</h1>
+        <time class="article-date" datetime={report.data.date.toISOString()}>{formatDate(report.data.date)}</time>
+        <p class="article-description">{report.data.description}</p>
+      </aside>
+      <article class="article-body">
+        <Content />
+      </article>
+    </div>
+  </section>
+</Layout>

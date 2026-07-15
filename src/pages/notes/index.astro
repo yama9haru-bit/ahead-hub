@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const notes = (await getCollection('notes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date).replaceAll('/', '.');
+---
+
+<Layout title="Notes" description="AHEADから発信するAI活用の考え方やロードマップ。学びを実践につなげるためのNotesです。">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">NOTES / AI KNOWLEDGE</span>
+      <h1 class="page-title">知るだけで終わらせず、<span class="gradient-text">使ってみる。</span></h1>
+      <p class="lead">AI活用の現在地を知り、次の一歩を決めるための情報発信。まずは自分のペースで読み、ひとつ試してみよう。</p>
+      <div class="page-hero-meta"><span>LEARN</span><span>APPLY</span><span>SHARE</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading-row">
+        <div class="section-heading">
+          <span class="section-kicker">LATEST / NOTES</span>
+          <h2 class="section-title">AI活用のメモ</h2>
+          <p class="section-intro">AIとの距離を少し近づける考え方を、AHEADの活動と一緒に共有します。</p>
+        </div>
+      </div>
+      <div class="article-list">
+        {notes.map((note) => (
+          <a class="article-row" href={`${base}notes/${note.id}`}>
+            <time class="article-row-date" datetime={note.data.date.toISOString()}>{formatDate(note.data.date)}</time>
+            <span>
+              <h2>{note.data.title}</h2>
+              <p>{note.data.description}</p>
+            </span>
+            <span class="text-link" aria-hidden="true">読む <span>↗</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

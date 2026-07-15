@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Layout title="活動" description="AHEADのプロンプト道場、ハンズオン、論文スキミングなど、学びを行動に変える活動を紹介します。">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">ACTIVITIES</span>
+      <h1 class="page-title">まずは、<span class="gradient-text">触ってみよう。</span></h1>
+      <p class="lead">課題を分解し、AIに触れ、作って、共有する。小さな実験を重ねながら、AIを使いこなす「型」を身体化します。</p>
+      <div class="page-hero-meta"><span>LEARN</span><span>MAKE</span><span>SHARE</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading-row">
+        <div class="section-heading">
+          <span class="section-kicker">01 / PROGRAMS</span>
+          <h2 class="section-title">学びを、手を動かす時間に。</h2>
+          <p class="section-intro">知識を受け取るだけではなく、試して、検証して、誰かに渡せる形にする。AHEADの活動は実践から始まります。</p>
+        </div>
+      </div>
+      <div class="program-grid">
+        <article class="program-card">
+          <span class="program-index">01 / PROMPT</span>
+          <h3>プロンプト道場</h3>
+          <p>課題分解 → 段階指示 → 検証 → 改善。短時間でAI活用の「型」を身体化します。</p>
+        </article>
+        <article class="program-card">
+          <span class="program-index">02 / HANDS-ON</span>
+          <h3>ハンズオンワークショップ</h3>
+          <p>vibe codingなど、AIと一緒に手を動かしながら、小さなプロダクトや仕組みを作ります。</p>
+        </article>
+        <article class="program-card">
+          <span class="program-index">03 / COUNTEREXAMPLE</span>
+          <h3>反例生成スプリント</h3>
+          <p>定義の境界を攻め、誤解を反例で潰す。数学などのテーマを題材に、考え方を深掘りします。</p>
+        </article>
+        <article class="program-card">
+          <span class="program-index">04 / REPRODUCE</span>
+          <h3>論文スキミング → 最小再現</h3>
+          <p>短時間で論文を読み、要点を1枚にまとめ、最小構成で再現する。理解を実装につなげます。</p>
+        </article>
+        <article class="program-card">
+          <span class="program-index">05 / TEMPLATE</span>
+          <h3>テンプレ編集会</h3>
+          <p>うまくいった手法をフォーマット化し、共有できるテンプレートにして、バージョン管理します。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container split">
+      <div class="split-label">02 / RHYTHM<strong>活動のリズム</strong></div>
+      <div>
+        <p class="section-intro">定期的な場と、日々の小さな共有を組み合わせます。無理なく続けながら、動いた分だけ学びが残ります。</p>
+        <ol class="number-list">
+          <li><span class="number">01</span><span><strong>週1オンライン勉強会</strong><span>学びの共有、進捗の確認、もくもく作業を組み合わせます。</span></span></li>
+          <li><span class="number">02</span><span><strong>月1イベント</strong><span>対面またはオンラインで、テーマを決めて一緒に手を動かします。</span></span></li>
+          <li><span class="number">03</span><span><strong>AI活用の共有</strong><span>うまくいったこと、いかなかったこと、気づきを気軽に共有します。</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split-label">03 / CULTURE<strong>学び方の約束</strong></div>
+      <div class="culture-box">
+        <h3>完璧主義より、公開主義。</h3>
+        <ul class="culture-list">
+          <li>マウント禁止。初心者の質問を軽んじない</li>
+          <li>雑でも出す。フィードバックで磨く</li>
+          <li>時間・理解度は正直に。盛らない</li>
+          <li>他人の目標に口を出さない</li>
+          <li>AIログ・プロンプトは積極的に共有する</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-band">
+        <span class="section-kicker">TRY ONE THING</span>
+        <h2>「AIで何か作った」を、最初の一歩に。</h2>
+        <p>興味に近い「型」から小さく始めて、うまくいったことも、いかなかったことも共有してください。</p>
+        <a class="button" href={`${base}join`}>参加の流れを見る <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Layout>
