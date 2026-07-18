@@ -2181,3 +2181,15 @@ h4 {
   border-radius: var(--radius);
   display: block;
 }
+
+.article-body blockquote {
+  margin: 20px 0;
+  padding: 18px 22px;
+  border-left: 3px solid var(--line-strong);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: rgba(110, 231, 255, 0.06);
+}
+
+.article-body blockquote p + p {
+  margin-top: 10px;
+}
