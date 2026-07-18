@@ -7,6 +7,10 @@ const articleSchema = z.object({
   description: z.string(),
 });
 
+const newsSchema = articleSchema.extend({
+  tag: z.string().optional(),
+});
+
 const reports = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/reports' }),
   schema: articleSchema,
@@ -17,4 +21,9 @@ const notes = defineCollection({
   schema: articleSchema,
 });
 
-export const collections = { reports, notes };
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+  schema: newsSchema,
+});
+
+export const collections = { reports, notes, news };

@@ -19,6 +19,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.u
 
 const navItems = [
   { label: 'AHEADとは', path: `${base}about` },
+  { label: 'お知らせ', path: `${base}news` },
   { label: '活動', path: `${base}activities` },
   { label: 'メンバー', path: `${base}members` },
   { label: 'Reports', path: `${base}reports` },
@@ -91,6 +92,7 @@ const isCurrent = (path: string) => {
         </div>
         <div class="footer-links" aria-label="フッターナビゲーション">
           <a href={`${base}about`}>AHEADとは</a>
+          <a href={`${base}news`}>お知らせ</a>
           <a href={`${base}activities`}>活動</a>
           <a href={`${base}members`}>メンバー</a>
           <a href={`${base}reports`}>Reports</a>

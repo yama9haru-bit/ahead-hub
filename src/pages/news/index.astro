@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const news = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const latestNews = news.slice(0, 3);
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date).replaceAll('/', '.');
+---
+
+<Layout title="お知らせ" description="AHEADからのお知らせ。募集中のプログラムやイベントの最新情報をお届けします。">
+  <section class="page-hero">
+    <div class="container hero-grid page-hero-grid">
+      <div class="page-hero-copy">
+        <span class="eyebrow">NEWS / ANNOUNCEMENTS</span>
+        <h1 class="page-title">今、AHEADで<span class="gradient-text">動いていること。</span></h1>
+        <p class="lead">募集中のプログラムやイベントなど、AHEADからのお知らせをまとめています。見逃さずチェックしてください。</p>
+        <div class="page-hero-meta"><span>OPEN CALLS</span><span>STAY UPDATED</span></div>
+      </div>
+      <aside class="activity-card rhythm-card" aria-labelledby="news-latest-title">
+        <div class="activity-header">
+          <span class="activity-live"><i aria-hidden="true"></i>LATEST</span>
+          <span>NEWS</span>
+        </div>
+        <h2 id="news-latest-title">最新のお知らせ</h2>
+        <ul class="activity-rhythm-list activity-summary-list">
+          {latestNews.map((item) => (
+            <li>
+              <a class="activity-summary-link" href={`${base}news/${item.id}`}>
+                <time class="activity-rhythm-label" datetime={item.data.date.toISOString()}>{formatDate(item.data.date)}</time>
+                <span>{item.data.title}</span>
+                {item.data.tag && <span class="news-tag">{item.data.tag}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading-row">
+        <div class="section-heading">
+          <span class="section-kicker">LATEST / NEWS</span>
+          <h2 class="section-title">お知らせ一覧</h2>
+          <p class="section-intro">募集情報やイベント告知など、AHEADからのお知らせを新着順に掲載しています。</p>
+        </div>
+      </div>
+      <div class="article-list">
+        {news.map((item) => (
+          <a class="article-row" href={`${base}news/${item.id}`}>
+            <time class="article-row-date" datetime={item.data.date.toISOString()}>{formatDate(item.data.date)}</time>
+            <span>
+              <h2>
+                {item.data.title}
+                {item.data.tag && <span class="news-tag">{item.data.tag}</span>}
+              </h2>
+              <p>{item.data.description}</p>
+            </span>
+            <span class="text-link" aria-hidden="true">読む <span>↗</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
