@@ -1,6 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import ArticleFooter from '../../components/ArticleFooter.astro';
+import { resolveCoverPath } from '../../lib/covers';
+import { getAllArticles, relatedArticles } from '../../lib/articles';
 
 export async function getStaticPaths() {
   const news = await getCollection('news');
@@ -15,17 +18,21 @@ const { Content } = await render(item);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+
+const cover = resolveCoverPath(base, item);
+const ogImage = Astro.site ? new URL(cover, Astro.site).toString() : cover;
+const shareUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.toString();
+
+const allArticles = await getAllArticles();
+const related = relatedArticles(allArticles, { collection: 'news', id: item.id, tags: item.data.tags }, 3);
 ---
 
-<Layout title={item.data.title} description={item.data.description}>
+<Layout title={item.data.title} description={item.data.description} ogImage={ogImage} ogType="article">
   <section class="page-hero page-hero-article">
     <div class="container">
       <a class="back-link" href={`${base}news`}><span aria-hidden="true">←</span> お知らせ一覧に戻る</a>
       <span class="eyebrow">NEWS / ANNOUNCEMENT</span>
-      <h1 class="page-title">
-        {item.data.title}
-        {item.data.tag && <span class="news-tag">{item.data.tag}</span>}
-      </h1>
+      <h1 class="page-title">{item.data.title}</h1>
       <time class="article-date" datetime={item.data.date.toISOString()}>{formatDate(item.data.date)}</time>
       <p class="lead">{item.data.description}</p>
     </div>
@@ -35,6 +42,7 @@ const formatDate = (date: Date) =>
       <article class="article-body">
         <Content />
       </article>
+      <ArticleFooter collection="news" id={item.id} title={item.data.title} tags={item.data.tags} shareUrl={shareUrl} related={related} />
     </div>
   </section>
 </Layout>

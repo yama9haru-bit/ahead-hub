@@ -1,0 +1,13 @@
+name = "ahead-hub-likes"
+main = "src/index.mjs"
+compatibility_date = "2026-08-01"
+
+# デプロイはしない(未接続)。有効化する時の手順:
+#   1. `wrangler kv namespace create LIKES_KV` でKV名前空間を作成し、idを下のkv_namespacesに設定
+#   2. `wrangler deploy` でこのWorkerを公開
+#   3. src/site.config.mjs の likesEnabled を true にし、likesWorkerUrl に公開URLを設定
+#   4. Astro側(サイト本体)からのfetchのみ許可したい場合はsrc/index.mjsのALLOWED_ORIGINSを調整
+
+[[kv_namespaces]]
+binding = "LIKES_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

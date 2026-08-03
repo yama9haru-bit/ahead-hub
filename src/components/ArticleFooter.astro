@@ -1,0 +1,59 @@
+---
+// 記事末尾の共通パーツ: タグ(絞り込みリンク) / Xシェア / 次に読む(関連記事) / いいね(非表示フラグ)。
+// notes/news/reports の [slug].astro から共通で呼ぶ。
+import ArticleCard from './ArticleCard.astro';
+import { TAG_SLUGS, siteConfig } from '../site.config.mjs';
+import type { FeedItem } from '../lib/articles';
+import type { ArticleCollection } from '../lib/covers';
+
+interface Props {
+  collection: ArticleCollection;
+  id: string;
+  title: string;
+  tags: string[];
+  shareUrl: string;
+  related: FeedItem[];
+}
+
+const { collection, id, title, tags, shareUrl, related } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const shareText = `${title} | AHEAD`;
+const shareHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+---
+
+<footer class="article-footer">
+  {tags.length > 0 && (
+    <ul class="article-footer-tags" aria-label="この記事のタグ">
+      {tags.map((tag) => (
+        <li><a class="tag-chip" href={`${base}articles/tags/${TAG_SLUGS[tag]}/`}>#{tag}</a></li>
+      ))}
+    </ul>
+  )}
+
+  <div class="article-footer-actions">
+    <a class="share-x-link" href={shareHref} target="_blank" rel="noreferrer">X でシェア <span aria-hidden="true">↗</span></a>
+    {siteConfig.likesEnabled && (
+      <button type="button" class="note-card-like article-like-button" data-like-slug={`${collection}/${id}`}>♡</button>
+    )}
+  </div>
+
+  {related.length > 0 && (
+    <section class="related-section" aria-label="次に読む">
+      <h2 class="related-section-title">次に読む</h2>
+      <div class="note-grid related-grid">
+        {related.map((item) => (
+          <ArticleCard
+            collection={item.collection}
+            id={item.id}
+            title={item.title}
+            description={item.description}
+            date={item.date}
+            tags={item.tags}
+            image={item.image}
+            showCategoryBadge
+          />
+        ))}
+      </div>
+    </section>
+  )}
+</footer>

@@ -1,12 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getAllArticles } from '../lib/articles';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const reports = (await getCollection('reports')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const latestReports = reports.slice(0, 3);
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date).replaceAll('/', '.');
+const latestArticles = (await getAllArticles()).slice(0, 4);
 ---
 
 <Layout>
@@ -19,7 +17,7 @@ const formatDate = (date: Date) =>
           <p class="lead">人間の知性とAIをつなぎ、仲間とともに、一歩先へ進む学生コミュニティ。学びを加速し、作って、共有して、次の挑戦へ進もう。</p>
           <div class="hero-actions">
             <a class="button" href={`${base}join`}>参加する <span aria-hidden="true">↗</span></a>
-            <a class="text-link hero-secondary-link" href={`${base}reports`}>活動を見る <span aria-hidden="true">→</span></a>
+            <a class="text-link hero-secondary-link" href={`${base}articles`}>記事を読む <span aria-hidden="true">→</span></a>
           </div>
           <p class="hero-note">AI + Head = 知。先を行く。</p>
         </div>
@@ -129,28 +127,30 @@ const formatDate = (date: Date) =>
     </div>
   </section>
 
-  <section class="section section-chapter reports-section" id="reports">
+  <section class="section section-chapter reports-section" id="articles">
     <div class="container">
-      <div class="section-marker" aria-hidden="true"><span class="section-number">03</span><span class="section-marker-label">LATEST ACTIVITY</span></div>
+      <div class="section-marker" aria-hidden="true"><span class="section-number">03</span><span class="section-marker-label">LATEST ARTICLES</span></div>
       <div class="section-heading-row">
         <div class="section-heading">
-          <span class="section-kicker">LATEST ACTIVITY</span>
-          <h2 class="section-title">最新の活動報告</h2>
-          <p class="section-intro">学び、話し合い、次の一歩を決める。AHEADの日々をレポートで残しています。</p>
+          <span class="section-kicker">LATEST ARTICLES</span>
+          <h2 class="section-title">最新の記事</h2>
+          <p class="section-intro">活動報告・お知らせ・AI活用ノートを横断した最新記事。学び、話し合い、次の一歩を、日々のログとして残しています。</p>
         </div>
-        <a class="text-link" href={`${base}reports`}>すべて見る <span aria-hidden="true">→</span></a>
+        <a class="text-link" href={`${base}articles`}>すべて見る <span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="report-list">
-        {latestReports.map((report) => (
-          <a class="report-row" href={`${base}reports/${report.id}`}>
-            <time class="report-row-date" datetime={report.data.date.toISOString()}>{formatDate(report.data.date)}</time>
-            <span class="report-row-copy">
-              <h3>{report.data.title}</h3>
-              <p>{report.data.description}</p>
-            </span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </a>
+      <div class="note-grid">
+        {latestArticles.map((article) => (
+          <ArticleCard
+            collection={article.collection}
+            id={article.id}
+            title={article.title}
+            description={article.description}
+            date={article.date}
+            tags={article.tags}
+            image={article.image}
+            showCategoryBadge
+          />
         ))}
       </div>
     </div>

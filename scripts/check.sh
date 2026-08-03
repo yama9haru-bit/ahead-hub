@@ -19,5 +19,9 @@ if grep -rnoE 'href="/[^"]*"' dist | grep -v 'href="/ahead-hub'; then
   echo "NG: /ahead-hub/ プレフィックス漏れリンクあり"; fail=1
 fi
 
+# 記事tagsが固定語彙(src/site.config.mjs の ALLOWED_TAGS)内か・
+# 全記事にアイキャッチPNGが解決されるか(gen-coversはbuildのprebuildで実行済み)
+node scripts/check-content.mjs || fail=1
+
 [ "$fail" -eq 0 ] && echo "ALL GREEN"
 exit "$fail"

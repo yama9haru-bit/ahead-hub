@@ -1,0 +1,51 @@
+---
+// note風カード。notes/news/reportsの一覧、統合フィード(/articles/)、タグ絞り込みページで共通利用。
+// カード全体はstretched-linkパターンでクリック可能にしつつ、タグチップは個別リンク(絞り込み)にする
+// (カード全体を<a>にすると入れ子アンカーになりHTML的に不正なため)。
+import { resolveCoverPath, CATEGORY_META, type ArticleCollection } from '../lib/covers';
+import { TAG_SLUGS, siteConfig } from '../site.config.mjs';
+
+interface Props {
+  collection: ArticleCollection;
+  id: string;
+  title: string;
+  description: string;
+  date: Date;
+  tags: string[];
+  image?: string;
+  showCategoryBadge?: boolean;
+}
+
+const { collection, id, title, description, date, tags, image, showCategoryBadge = false } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const cover = resolveCoverPath(base, { id, data: { image } });
+const category = CATEGORY_META[collection];
+const href = `${base}${collection}/${id}`;
+const formatDate = (d: Date) =>
+  new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(d).replaceAll('/', '.');
+---
+
+<article class="note-card">
+  <div class="note-card-media">
+    <img src={cover} alt="" loading="lazy" width="1200" height="630" />
+    {showCategoryBadge && (
+      <span class="note-card-category" style={`--category-color:${category.color}`}>{category.label}</span>
+    )}
+  </div>
+  <div class="note-card-body">
+    <time class="note-card-date" datetime={date.toISOString()}>{formatDate(date)}</time>
+    <h3 class="note-card-title"><a class="note-card-stretched-link" href={href}>{title}</a></h3>
+    <p class="note-card-description">{description}</p>
+    {tags.length > 0 && (
+      <ul class="note-card-tags">
+        {tags.map((tag) => (
+          <li><a class="tag-chip" href={`${base}articles/tags/${TAG_SLUGS[tag]}/`}>#{tag}</a></li>
+        ))}
+      </ul>
+    )}
+    {siteConfig.likesEnabled && (
+      <button type="button" class="note-card-like" data-like-slug={`${collection}/${id}`} aria-label="いいね">♡</button>
+    )}
+  </div>
+</article>

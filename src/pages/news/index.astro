@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const news = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -30,7 +31,6 @@ const formatDate = (date: Date) =>
               <a class="activity-summary-link" href={`${base}news/${item.id}`}>
                 <time class="activity-rhythm-label" datetime={item.data.date.toISOString()}>{formatDate(item.data.date)}</time>
                 <span>{item.data.title}</span>
-                {item.data.tag && <span class="news-tag">{item.data.tag}</span>}
               </a>
             </li>
           ))}
@@ -48,19 +48,17 @@ const formatDate = (date: Date) =>
           <p class="section-intro">募集情報やイベント告知など、AHEADからのお知らせを新着順に掲載しています。</p>
         </div>
       </div>
-      <div class="article-list">
+      <div class="note-grid">
         {news.map((item) => (
-          <a class="article-row" href={`${base}news/${item.id}`}>
-            <time class="article-row-date" datetime={item.data.date.toISOString()}>{formatDate(item.data.date)}</time>
-            <span>
-              <h2>
-                {item.data.title}
-                {item.data.tag && <span class="news-tag">{item.data.tag}</span>}
-              </h2>
-              <p>{item.data.description}</p>
-            </span>
-            <span class="text-link" aria-hidden="true">読む <span>↗</span></span>
-          </a>
+          <ArticleCard
+            collection="news"
+            id={item.id}
+            title={item.data.title}
+            description={item.data.description}
+            date={item.data.date}
+            tags={item.data.tags}
+            image={item.data.image}
+          />
         ))}
       </div>
     </div>

@@ -6,11 +6,16 @@ import { siteConfig } from '../site.config.mjs';
 interface Props {
   title?: string;
   description?: string;
+  /** OGP用アイキャッチの絶対URL(記事ページなど)。未指定ならog:image自体を出さない。 */
+  ogImage?: string;
+  ogType?: 'website' | 'article';
 }
 
 const {
   title = siteConfig.name,
   description = siteConfig.tagline,
+  ogImage,
+  ogType = 'website',
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -19,11 +24,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.u
 
 const navItems = [
   { label: 'AHEADとは', path: `${base}about` },
-  { label: 'お知らせ', path: `${base}news` },
+  { label: '記事', path: `${base}articles` },
   { label: '活動', path: `${base}activities` },
   { label: 'メンバー', path: `${base}members` },
-  { label: 'Reports', path: `${base}reports` },
-  { label: 'Notes', path: `${base}notes` },
 ];
 
 const isCurrent = (path: string) => {
@@ -42,6 +45,17 @@ const isCurrent = (path: string) => {
     <meta name="theme-color" content="#0d1730" />
     <link rel="canonical" href={canonical} />
     <title>{fullTitle}</title>
+
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
   </head>
   <body>
     <div class="site-atmosphere" aria-hidden="true"></div>
@@ -92,11 +106,12 @@ const isCurrent = (path: string) => {
         </div>
         <div class="footer-links" aria-label="フッターナビゲーション">
           <a href={`${base}about`}>AHEADとは</a>
-          <a href={`${base}news`}>お知らせ</a>
+          <a href={`${base}articles`}>記事</a>
           <a href={`${base}activities`}>活動</a>
           <a href={`${base}members`}>メンバー</a>
           <a href={`${base}reports`}>Reports</a>
           <a href={`${base}notes`}>Notes</a>
+          <a href={`${base}news`}>お知らせ</a>
           <a href={`${base}contact`}>お問い合わせ</a>
         </div>
         <div class="footer-aside">
@@ -113,5 +128,69 @@ const isCurrent = (path: string) => {
         </div>
       </div>
     </footer>
+
+    {siteConfig.likesEnabled && siteConfig.likesWorkerUrl && (
+      <script define:vars={{ workerUrl: siteConfig.likesWorkerUrl }}>
+        // いいね機能(Cloudflare Worker連携)。likesEnabled=trueの時のみ読み込まれる。
+        // localStorageに一度押したslugを記録し、連打(重複カウント)を抑止する。
+        const STORAGE_KEY = 'ahead-hub-likes';
+
+        function getLiked() {
+          try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          } catch {
+            return {};
+          }
+        }
+
+        function setLiked(map) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+          } catch {
+            /* localStorage無効環境では単に永続化しない */
+          }
+        }
+
+        function renderCount(el, count) {
+          el.textContent = count > 0 ? `♡ ${count}` : '♡';
+        }
+
+        async function fetchCount(slug) {
+          const res = await fetch(`${workerUrl}/likes/${encodeURIComponent(slug)}`);
+          if (!res.ok) return null;
+          const data = await res.json();
+          return typeof data.count === 'number' ? data.count : null;
+        }
+
+        async function postLike(slug) {
+          const res = await fetch(`${workerUrl}/likes/${encodeURIComponent(slug)}`, { method: 'POST' });
+          if (!res.ok) return null;
+          const data = await res.json();
+          return typeof data.count === 'number' ? data.count : null;
+        }
+
+        document.querySelectorAll('[data-like-slug]').forEach((el) => {
+          const slug = el.getAttribute('data-like-slug');
+          if (!slug) return;
+
+          fetchCount(slug).then((count) => {
+            if (count !== null) renderCount(el, count);
+          });
+
+          const liked = getLiked();
+          if (liked[slug]) el.classList.add('is-liked');
+
+          el.addEventListener('click', async () => {
+            const likedMap = getLiked();
+            if (likedMap[slug]) return;
+            likedMap[slug] = true;
+            setLiked(likedMap);
+            el.classList.add('is-liked');
+            const count = await postLike(slug);
+            if (count !== null) renderCount(el, count);
+          });
+        });
+      </script>
+    )}
   </body>
 </html>

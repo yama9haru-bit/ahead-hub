@@ -1,6 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import ArticleFooter from '../../components/ArticleFooter.astro';
+import { resolveCoverPath } from '../../lib/covers';
+import { getAllArticles, relatedArticles } from '../../lib/articles';
 
 export async function getStaticPaths() {
   const notes = await getCollection('notes');
@@ -15,9 +18,16 @@ const { Content } = await render(note);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+
+const cover = resolveCoverPath(base, note);
+const ogImage = Astro.site ? new URL(cover, Astro.site).toString() : cover;
+const shareUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.toString();
+
+const allArticles = await getAllArticles();
+const related = relatedArticles(allArticles, { collection: 'notes', id: note.id, tags: note.data.tags }, 3);
 ---
 
-<Layout title={note.data.title} description={note.data.description}>
+<Layout title={note.data.title} description={note.data.description} ogImage={ogImage} ogType="article">
   <section class="page-hero page-hero-article">
     <div class="container">
       <a class="back-link" href={`${base}notes`}><span aria-hidden="true">←</span> Notes一覧に戻る</a>
@@ -32,6 +42,7 @@ const formatDate = (date: Date) =>
       <article class="article-body">
         <Content />
       </article>
+      <ArticleFooter collection="notes" id={note.id} title={note.data.title} tags={note.data.tags} shareUrl={shareUrl} related={related} />
     </div>
   </section>
 </Layout>

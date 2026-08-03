@@ -100,7 +100,7 @@ h4,
 .visual-label,
 .footer-status,
 .article-date,
-.article-row-date,
+.note-card-date,
 .feature-index,
 .program-index,
 .role-index,
@@ -924,72 +924,6 @@ h4 {
   margin-top: 8px;
   color: var(--muted);
   font-size: 0.88rem;
-}
-
-.report-list,
-.article-list {
-  border-top: 1px solid var(--line);
-}
-
-.report-row,
-.article-row {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) 32px;
-  align-items: center;
-  gap: 28px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
-  transition: background var(--ease), transform var(--ease), border-color var(--ease);
-}
-
-.report-row:hover,
-.report-row:focus-visible,
-.article-row:hover,
-.article-row:focus-visible {
-  border-color: rgba(110, 231, 255, 0.3);
-  background: linear-gradient(90deg, rgba(23, 37, 73, 0.34), transparent 85%);
-  transform: translateX(6px);
-}
-
-.report-row-date,
-.article-row-date {
-  align-self: start;
-  padding-top: 3px;
-  color: var(--cyan);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
-.report-row-copy h3,
-.article-row h2 {
-  font-size: 1.14rem;
-  line-height: 1.5;
-}
-
-.report-row-copy p,
-.article-row p {
-  max-width: 700px;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 0.84rem;
-  line-height: 1.75;
-}
-
-.row-arrow {
-  color: var(--cyan);
-  font-size: 1.3rem;
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: opacity var(--ease), transform var(--ease);
-}
-
-.report-row:hover .row-arrow,
-.report-row:focus-visible .row-arrow,
-.article-row:hover .row-arrow,
-.article-row:focus-visible .row-arrow {
-  opacity: 1;
-  transform: translateX(0);
 }
 
 .cta-band {
@@ -2055,35 +1989,6 @@ h4 {
     font-size: 3.35rem;
   }
 
-  .report-row,
-  .article-row {
-    grid-template-columns: 1fr 24px;
-    gap: 6px 18px;
-    padding: 21px 0;
-  }
-
-  .report-row-date,
-  .article-row-date {
-    grid-column: 1 / -1;
-  }
-
-  .report-row-copy,
-  .article-row > span:nth-child(2) {
-    grid-column: 1;
-  }
-
-  .row-arrow,
-  .article-row .text-link {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: end;
-  }
-
-  .row-arrow {
-    opacity: 1;
-    transform: none;
-  }
-
   .page-hero {
     padding-top: 68px;
     padding-bottom: 58px;
@@ -2157,22 +2062,6 @@ h4 {
   }
 }
 
-.news-tag {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 10px;
-  padding: 3px 12px;
-  border: 1px solid rgba(142, 241, 201, 0.4);
-  border-radius: 999px;
-  background: rgba(142, 241, 201, 0.14);
-  color: var(--green);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  vertical-align: middle;
-}
-
 .article-body a {
   color: var(--cyan);
   text-decoration: underline;
@@ -2204,4 +2093,278 @@ h4 {
 
 .article-body blockquote p + p {
   margin-top: 10px;
+}
+
+/* --- note風カードグリッド(notes/news/reports一覧・統合フィード・関連記事) --- */
+
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 8px;
+}
+
+.related-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.note-card {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(23, 37, 73, 0.78), rgba(14, 27, 58, 0.72));
+  transition: border-color var(--ease), transform var(--ease), background var(--ease);
+}
+
+.note-card:has(.note-card-stretched-link:hover),
+.note-card:has(.note-card-stretched-link:focus-visible) {
+  border-color: var(--line-strong);
+  background: linear-gradient(145deg, rgba(28, 46, 88, 0.84), rgba(14, 27, 58, 0.78));
+  transform: translateY(-3px);
+}
+
+.note-card-media {
+  position: relative;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.note-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.note-card-category {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, var(--category-color) 55%, transparent);
+  border-radius: 999px;
+  background: rgba(10, 18, 40, 0.72);
+  backdrop-filter: blur(6px);
+  color: var(--category-color);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.note-card-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px 24px;
+}
+
+.note-card-date {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.note-card-title {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.note-card-stretched-link {
+  color: var(--text);
+  transition: color var(--ease);
+}
+
+.note-card-stretched-link::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+}
+
+.note-card:has(.note-card-stretched-link:hover) .note-card-stretched-link,
+.note-card:has(.note-card-stretched-link:focus-visible) .note-card-stretched-link {
+  color: var(--cyan);
+}
+
+.note-card-description {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.note-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.tag-chip {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  padding: 4px 11px;
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(23, 37, 73, 0.6);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+  transition: color var(--ease), border-color var(--ease);
+}
+
+.tag-chip:hover,
+.tag-chip:focus-visible {
+  border-color: rgba(110, 231, 255, 0.5);
+  color: var(--cyan);
+}
+
+.note-card-like {
+  position: absolute;
+  top: -46px;
+  right: 0;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: color var(--ease);
+}
+
+.note-card-like:hover,
+.note-card-like:focus-visible,
+.note-card-like.is-liked {
+  color: var(--cyan);
+}
+
+/* --- 統合フィード /articles/ のタグ絞り込みバー --- */
+
+.tag-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.tag-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(23, 37, 73, 0.48);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  transition: color var(--ease), border-color var(--ease), background var(--ease);
+}
+
+.tag-filter-chip:hover,
+.tag-filter-chip:focus-visible {
+  border-color: rgba(110, 231, 255, 0.5);
+  color: var(--text);
+}
+
+.tag-filter-chip.is-active {
+  border-color: rgba(110, 231, 255, 0.6);
+  color: var(--bg-deep);
+  background: linear-gradient(105deg, var(--cyan), var(--purple));
+}
+
+/* --- 記事末尾: タグ一覧 / Xシェア / 次に読む --- */
+
+.article-footer {
+  max-width: 68ch;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.article-footer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.article-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.article-like-button {
+  position: static;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 1rem;
+  transition: color var(--ease), border-color var(--ease);
+}
+
+.article-like-button:hover,
+.article-like-button:focus-visible {
+  border-color: rgba(110, 231, 255, 0.5);
+  color: var(--cyan);
+}
+
+.share-x-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+  border: 1px solid rgba(110, 231, 255, 0.4);
+  border-radius: var(--radius);
+  color: var(--text);
+  min-height: 44px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: border-color var(--ease), transform var(--ease), background var(--ease);
+}
+
+.share-x-link:hover,
+.share-x-link:focus-visible {
+  border-color: rgba(110, 231, 255, 0.75);
+  background: rgba(110, 231, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.related-section {
+  margin-top: 72px;
+}
+
+.related-section-title {
+  margin-bottom: 22px;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 820px) {
+  .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .note-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
 }
