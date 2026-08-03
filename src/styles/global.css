@@ -2173,6 +2173,18 @@ h4 {
   vertical-align: middle;
 }
 
+.article-body a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--ease), text-decoration-color var(--ease);
+}
+
+.article-body a:hover {
+  color: var(--text);
+}
+
 .article-body img {
   max-width: min(100%, 560px);
   height: auto;
