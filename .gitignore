@@ -5,3 +5,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# verify-ahead-hub の検証証拠(ローカル専用)
+.verify-evidence/
