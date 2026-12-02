@@ -31,7 +31,7 @@
 
 html {
   min-width: 320px;
-  scroll-behavior: smooth;
+  /* 滑らかなスクロールはページ内リンクを押したときだけ（Layout のスクリプト）。Tabで移るときに画面が遅れないように、ここでは指定しない */
   scroll-padding-top: 72px;
 }
 
@@ -51,6 +51,12 @@ body {
 
 a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--lv2); outline-offset: 4px; }
+
+/* 本文へ飛ぶリンク。キーボードで最初に選んだときだけ見える */
+.skip-link { position: absolute; z-index: 30; left: 12px; top: -60px; padding: 10px 18px; border-radius: 999px; color: #fff; background: var(--ink); font-weight: 700; }
+.skip-link:focus-visible { top: 12px; }
+/* 本文へ移動で選択が移る先。枠は本文の内側に細く出す */
+#main:focus-visible { outline: 2px solid var(--lv2); outline-offset: -2px; }
 
 h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -83,7 +89,7 @@ img { max-width: 100%; }
   gap: 28px;
 }
 
-.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 .brand-bot { width: 28px; height: 28px; color: var(--lv2); flex: 0 0 auto; overflow: visible; }
 .brand-word { color: var(--ink); font-weight: 900; letter-spacing: .06em; }
 
@@ -121,14 +127,18 @@ img { max-width: 100%; }
 
 /* ---------- フッター ---------- */
 .site-footer { padding: 56px 0 64px; border-top: 1px solid var(--line); background: var(--surface); }
-.footer-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 48px; align-items: start; }
+/* フッターの列は、本文と同じ12列の格子の線から始める */
+.footer-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.footer-grid > :nth-child(1) { grid-column: span 6; }
+.footer-grid > :nth-child(2) { grid-column: span 4; }
+.footer-grid > :nth-child(3) { grid-column: span 2; }
 .footer-brand { margin-bottom: 14px; }
 .footer-copy { max-width: 30em; color: var(--muted); font-size: 14px; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.footer-links a { font-weight: 700; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .footer-links a:hover { color: var(--lv2); }
 .footer-aside { display: grid; gap: 10px; justify-items: start; color: var(--muted); font-size: 14px; }
-.footer-contact { font-weight: 700; color: var(--lv2); text-decoration: underline; text-underline-offset: 3px; }
+.footer-contact { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--lv2); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 記事の一覧・タグ・記事ページ ---------- */
 .page { padding: 64px var(--gutter) 120px; }
@@ -153,7 +163,8 @@ img { max-width: 100%; }
 .lead { max-width: 34em; color: var(--muted); font-size: 17px; }
 
 .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; color: var(--muted); font-size: 14px; font-weight: 700; }
-.kind { padding: 2px 12px; border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); background: var(--surface); font-size: 13px; }
+/* 種類のラベル。押せるボタン（白地・黒枠・丸）と見分けがつくよう、枠を付けず淡い地の角丸にする */
+.kind { padding: 2px 10px; border-radius: 6px; color: var(--ink); background: #e6e9ee; font-size: 13px; font-weight: 700; }
 
 /* 最新の1件（大きく） */
 .feature {
@@ -184,8 +195,8 @@ img { max-width: 100%; }
 .note-card-description { color: var(--muted); font-size: 14px; line-height: 1.8; }
 /* カード全体を押せるようにする（タグは個別のリンクなので前に出す） */
 .note-card-stretched-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.note-card:has(.note-card-stretched-link:focus-visible) { outline: 2px solid var(--lv2); outline-offset: 6px; border-radius: 16px; }
-.note-card-stretched-link:focus-visible { outline: none; }
+/* キーボードで選んだときは、押せる範囲（カード全体）に枠を出す */
+.note-card-stretched-link:focus-visible::after { outline: 2px solid var(--lv2); outline-offset: 6px; border-radius: 16px; }
 .note-card-tags { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 
 .tag-chip { display: inline-block; color: var(--muted); font-size: 13px; font-weight: 700; }
@@ -235,7 +246,8 @@ img { max-width: 100%; }
   .header-inner { min-height: 64px; grid-template-columns: auto auto; justify-content: space-between; gap: 0 12px; }
   .site-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; margin: 0 -12px; padding-bottom: 8px; }
   .header-actions { grid-column: 2; grid-row: 1; }
-  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 12px; }
+  .footer-grid > :nth-child(n) { grid-column: 1 / -1; }
   .feature, .article-head { grid-template-columns: 1fr; gap: 24px; }
   .article-cover { order: -1; }
   .feature img { order: -1; }

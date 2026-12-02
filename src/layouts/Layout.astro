@@ -8,7 +8,7 @@ import { siteConfig } from '../site.config.mjs';
 interface Props {
   title?: string;
   description?: string;
-  /** OGP用アイキャッチの絶対URL(記事ページなど)。未指定ならog:image自体を出さない。 */
+  /** OGP用アイキャッチの絶対URL(記事ページなど)。未指定ならサイト共通の画像(images/og-default.png)を使う。 */
   ogImage?: string;
   ogType?: 'website' | 'article';
 }
@@ -23,6 +23,8 @@ const {
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const fullTitle = title === siteConfig.name ? `${siteConfig.name} — 学生AIコミュニティ` : `${title} | ${siteConfig.name}`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
+const defaultOg = `${base}images/og-default.png`;
+const shareImage = ogImage ?? (Astro.site ? new URL(defaultOg, Astro.site).toString() : defaultOg);
 
 // トップを本体にし、ナビはトップ内の節と記事だけにする（2026-12-02 本人判断）
 const navItems = [
@@ -46,19 +48,26 @@ const isCurrent = (path: string) =>
     <meta name="theme-color" content="#f6f7f9" />
     <link rel="canonical" href={canonical} />
     <title>{fullTitle}</title>
+    <!-- スクリプトが動くときだけ、動きのための「隠した状態」を使う（動かない環境では中身を全部見せる） -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
 
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    <meta name="twitter:image" content={shareImage} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32.png`} />
+    <link rel="icon" type="image/png" sizes="16x16" href={`${base}favicon-16.png`} />
+    <link rel="icon" type="image/png" sizes="48x48" href={`${base}favicon-48.png`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
   </head>
   <body>
+    <a class="skip-link" href="#main">本文へ移動</a>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <symbol id="bot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="currentColor"/><ellipse class="bot-eye" cx="35" cy="42" rx="6.5" ry="11" fill="#fff"/><ellipse class="bot-eye" cx="63" cy="42" rx="6.5" ry="11" fill="#fff"/></symbol>
     </defs></svg>
@@ -94,7 +103,7 @@ const isCurrent = (path: string) =>
       </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
@@ -124,6 +133,24 @@ const isCurrent = (path: string) =>
         </div>
       </div>
     </footer>
+
+    <script>
+      // ページ内リンク（ナビの「レベル」「活動」、参加するボタン、本文へ移動）だけ滑らかにスクロールする。
+      // 動きを止める設定の人には使わない。移った先にキーボードの選択も移す。
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+        if (!a) return;
+        const url = new URL(a.href);
+        if (url.pathname !== location.pathname || !url.hash) return;
+        const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        if (!target) return;
+        e.preventDefault();
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+        history.pushState(null, '', url.hash);
+        if (target.tabIndex >= 0 || target.id === 'main') target.focus({ preventScroll: true });
+      });
+    </script>
 
     {siteConfig.likesEnabled && siteConfig.likesWorkerUrl && (
       <script define:vars={{ workerUrl: siteConfig.likesWorkerUrl }}>
