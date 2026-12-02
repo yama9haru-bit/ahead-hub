@@ -15,9 +15,11 @@ export const TAG_SLUGS = {
 
 export const siteConfig = {
   name: 'AHEAD',
-  tagline: '人間の知性とAIをつなぎ、仲間とともに、一歩先へ進む学生AIコミュニティ。',
+  tagline: 'AIを武器に、仲間と学び、差をつけ、稼げるようになる。京都大学を中心にした学生のAIコミュニティ。',
   discordInviteUrl: null,
   contactEmail: null,
+  // 代表窓口（参加の連絡先）。Discordの招待リンクはサイトに載せない（2026-12-02 本人判断）
+  contactUrl: 'https://portfolio-site-beta-pink-87.vercel.app/card',
   socials: [],
   // いいね機能フロント仕込み(非表示)。有効化する時はtrueにし、likesWorkerUrlにWorkerのURLを入れる。
   likesEnabled: false,

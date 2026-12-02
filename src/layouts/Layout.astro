@@ -1,5 +1,7 @@
 ---
-import '@fontsource-variable/inter/wght.css';
+import '@fontsource/zen-kaku-gothic-new/500.css';
+import '@fontsource/zen-kaku-gothic-new/700.css';
+import '@fontsource/zen-kaku-gothic-new/900.css';
 import '../styles/global.css';
 import { siteConfig } from '../site.config.mjs';
 
@@ -42,7 +44,7 @@ const isCurrent = (path: string) => {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0d1730" />
+    <meta name="theme-color" content="#f6f7f9" />
     <link rel="canonical" href={canonical} />
     <title>{fullTitle}</title>
 
@@ -58,11 +60,13 @@ const isCurrent = (path: string) => {
     {ogImage && <meta name="twitter:image" content={ogImage} />}
   </head>
   <body>
-    <div class="site-atmosphere" aria-hidden="true"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <symbol id="bot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="currentColor"/><ellipse class="bot-eye" cx="35" cy="42" rx="6.5" ry="11" fill="#fff"/><ellipse class="bot-eye" cx="63" cy="42" rx="6.5" ry="11" fill="#fff"/></symbol>
+    </defs></svg>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={base} aria-label="AHEAD ホーム">
-          <span class="brand-symbol" aria-hidden="true">A</span>
+          <svg class="brand-bot" viewBox="0 0 100 100" aria-hidden="true"><use href="#bot"/></svg>
           <span class="brand-word">{siteConfig.name}</span>
         </a>
 
@@ -86,7 +90,7 @@ const isCurrent = (path: string) => {
               ))}
             </div>
           )}
-          <a class="header-cta" href={`${base}join`}>参加する <span aria-hidden="true">↗</span></a>
+          <a class="header-cta" href={`${base}join`}><svg class="cta-bot" viewBox="0 0 100 100" aria-hidden="true"><use href="#bot"/></svg>参加する</a>
         </div>
       </div>
     </header>
@@ -99,7 +103,7 @@ const isCurrent = (path: string) => {
       <div class="container footer-grid">
         <div>
           <a class="brand footer-brand" href={base} aria-label="AHEAD ホーム">
-            <span class="brand-symbol" aria-hidden="true">A</span>
+            <svg class="brand-bot" viewBox="0 0 100 100" aria-hidden="true"><use href="#bot"/></svg>
             <span class="brand-word">{siteConfig.name}</span>
           </a>
           <p class="footer-copy">{siteConfig.tagline}</p>
@@ -115,7 +119,7 @@ const isCurrent = (path: string) => {
           <a href={`${base}contact`}>お問い合わせ</a>
         </div>
         <div class="footer-aside">
-          <span class="footer-status"><span class="status-dot" aria-hidden="true"></span>STUDENT AI COMMUNITY</span>
+          {siteConfig.contactUrl && <a class="footer-contact" href={siteConfig.contactUrl} target="_blank" rel="noopener">代表窓口</a>}
           {siteConfig.socials.length > 0 && (
             <div class="footer-socials" aria-label="SNSリンク">
               {siteConfig.socials.map((social) => (

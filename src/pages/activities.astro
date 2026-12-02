@@ -2,11 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const rhythmItems = [
-  { label: 'WEEKLY', text: '週1 オンラインAI勉強会' },
-  { label: 'DAILY', text: 'Discord #ai-log で発見を共有' },
-  { label: 'MONTHLY', text: '月1 対面イベント(京都・大阪)' },
-];
 ---
 
 <Layout title="活動" description="AHEADの定期勉強会、ハンズオン、Discordでの最新情報解説、LLC(Leaders Learning Course)など、学びを行動に変える活動を紹介します。">
@@ -18,18 +13,6 @@ const rhythmItems = [
         <p class="lead">課題を分解し、AIに触れ、作って、共有する。小さな実験を重ねながら、AIを使いこなす「型」を身体化します。</p>
         <div class="page-hero-meta"><span>LEARN</span><span>MAKE</span><span>SHARE</span></div>
       </div>
-      <aside class="activity-card rhythm-card" aria-labelledby="activity-rhythm-title">
-        <div class="activity-header">
-          <span class="activity-live"><i aria-hidden="true"></i>ACTIVITY RHYTHM</span>
-          <span>OPEN LOOP</span>
-        </div>
-        <h2 id="activity-rhythm-title">活動のリズム</h2>
-        <ul class="activity-rhythm-list">
-          {rhythmItems.map((item) => (
-            <li><span class="activity-rhythm-label">{item.label}</span><span>{item.text}</span></li>
-          ))}
-        </ul>
-      </aside>
     </div>
   </section>
 
@@ -51,7 +34,7 @@ const rhythmItems = [
         <article class="program-card program-card-featured">
           <span class="program-index">01 / STUDY</span>
           <h3>定期勉強会</h3>
-          <p>週1回のオンライン勉強会。学びの共有と進捗確認を組み合わせながら、実際に手を動かしてAI活用の「型」を身につけます。</p>
+          <p>講習会や勉強会で、学びの共有と進捗確認を組み合わせながら、実際に手を動かしてAI活用の「型」を身につけます。</p>
         </article>
         <article class="program-card">
           <span class="program-index">02 / HANDS-ON</span>
@@ -78,34 +61,19 @@ const rhythmItems = [
     </div>
   </section>
 
-  <section class="section-sm section-chapter">
-    <div class="container split">
-      <div class="split-label"><span class="section-number">02</span><span class="split-kicker">RHYTHM</span><strong>活動のリズム</strong></div>
-      <div>
-        <p class="section-intro">定期的な場と、日々の小さな共有を組み合わせます。無理なく続けながら、動いた分だけ学びが残ります。</p>
-        <ol class="number-list">
-          <li><span class="number">01</span><span><strong>週1オンライン勉強会</strong><span>学びの共有、進捗の確認、もくもく作業を組み合わせます。</span></span></li>
-          <li><span class="number">02</span><span><strong>月1イベント</strong><span>対面またはオンラインで、テーマを決めて一緒に手を動かします。</span></span></li>
-          <li><span class="number">03</span><span><strong>AI活用の共有</strong><span>うまくいったこと、いかなかったこと、気づきを気軽に共有します。</span></span></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
   <section class="section section-chapter">
     <div class="container culture-layout">
       <div class="culture-intro">
-        <div class="section-marker" aria-hidden="true"><span class="section-number">03</span><span class="section-marker-label">CULTURE</span></div>
-        <h2 class="culture-title">学び方の約束</h2>
+        <div class="section-marker" aria-hidden="true"><span class="section-number">02</span><span class="section-marker-label">CULTURE</span></div>
+        <h2 class="culture-title">AHEADの文化</h2>
       </div>
       <div class="culture-box">
-        <h3>完璧主義より、公開主義。</h3>
+        <h3>AIを、気兼ねなく質問できる場所。</h3>
         <ul class="culture-list">
-          <li>マウント禁止。初心者の質問を軽んじない</li>
-          <li>雑でも出す。フィードバックで磨く</li>
-          <li>時間・理解度は正直に。盛らない</li>
-          <li>他人の目標に口を出さない</li>
-          <li>AIログ・プロンプトは積極的に共有する</li>
+          <li>みんなが、giverになれる</li>
+          <li>わからないことは、どんどん質問。わかる人が答える</li>
+          <li>自分の考えを、出していい</li>
+          <li>イベントは、だれでも自由に企画できる</li>
         </ul>
       </div>
     </div>
