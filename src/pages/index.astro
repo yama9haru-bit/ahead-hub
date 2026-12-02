@@ -167,7 +167,7 @@ const lvColor = (n: number) => `var(--lv${n})`;
 :root{--ease-io:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 .home{--ease:cubic-bezier(.65,0,.35,1);--surface:#fff;--muted:#5b6675}
 .home svg{overflow:visible}
-.home .pad{padding-left:clamp(16px,5vw,72px);padding-right:clamp(16px,5vw,72px)}
+.home .pad{padding-left:var(--gutter);padding-right:var(--gutter)}
 .home .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:12px 22px;font-size:15px;transition:transform .2s var(--ease)}
 .home .btn:hover{transform:translateY(-2px)}
 .home .btn svg{width:20px;height:20px}
@@ -196,7 +196,7 @@ const lvColor = (n: number) => `var(--lv${n})`;
 .prog svg{opacity:.22}
 .stage[data-lv="1"] .p1,.stage[data-lv="2"] .p2,.stage[data-lv="3"] .p3{opacity:1;transform:translateY(-4px)}
 .stage[data-lv="2"] .p1,.stage[data-lv="3"] .p1,.stage[data-lv="3"] .p2{opacity:.55}
-.texts{position:relative;min-height:420px}
+.texts{position:relative;min-height:var(--th,420px)}
 .panel{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
 .lvname{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}
@@ -248,10 +248,17 @@ const lvColor = (n: number) => `var(--lv${n})`;
 .mini.m1{left:62%;top:34%}.mini.m2{left:85%;top:33%}
 .stage[data-lv="3"] .mini{opacity:1;transform:none;transition-delay:.3s}
 @media(max-width:860px){
-  .stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;padding-top:112px}
-  .art{order:-1;max-height:none;border-radius:20px}
-  .stage[data-lv="3"] .buddy{top:11%}.stage[data-lv="2"] .buddy{top:14%}.texts{min-height:340px}.panel h2,.panel.main h2{font-size:26px;margin:8px 0 8px}.panel p{font-size:14px;margin-bottom:8px}.judge{padding:10px 14px}.judge b{font-size:15px}.everyone{margin-top:10px;font-size:16px}.prog{margin-bottom:10px}
+  .stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:16px;padding-top:112px}
+  /* 絵は、文の欄（--th、スクリプトで中身から測る）と見出しの上の丸を除いた残りの高さに収める。
+     画面の背が低いと、絵が行からあふれてヘッダーの下に潜っていた（2026-12-02） */
+  .art{order:-1;max-height:none;border-radius:20px;width:auto;max-width:100%;justify-self:center;
+    height:min(calc((100vw - 2 * clamp(16px,5vw,72px)) * 11 / 16), calc(100vh - 200px - var(--th,340px)));
+    height:min(calc((100vw - 2 * clamp(16px,5vw,72px)) * 11 / 16), calc(100svh - 200px - var(--th,340px)))}
+  .stage[data-lv="3"] .buddy{top:11%}.stage[data-lv="2"] .buddy{top:14%}.texts{min-height:var(--th,340px)}.panel h2,.panel.main h2{font-size:26px;margin:8px 0 8px}.panel p{font-size:14px;margin-bottom:8px}.judge{padding:10px 14px}.judge b{font-size:15px}.everyone{margin-top:10px;font-size:16px}.prog{margin-bottom:10px}
 }
+
+/* 背の低いスマホでは、舞台の説明文を省いて見出し・判定・目標だけにする（絵の高さを残すため） */
+@media(max-width:860px) and (max-height:760px){.panel p{display:none}}
 
 /* 3 activity */
 .act{padding-top:120px;padding-bottom:100px}
@@ -315,7 +322,8 @@ const lvColor = (n: number) => `var(--lv${n})`;
 @keyframes ask{0%{opacity:0;transform:translateY(16px)}3%{opacity:1;transform:none}88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-6px)}}
 .feed-me{position:absolute;left:-2%;bottom:-52%;width:38%;z-index:1}
 .feed-me img{width:100%}
-@media(max-width:860px){.ask{grid-template-columns:1fr}.qs li{font-size:clamp(12.5px,3.5vw,15px)}.feed-me{width:46%;bottom:-40%}}
+@media(max-width:860px){.ask{grid-template-columns:minmax(0,1fr)}.qs li{font-size:clamp(12.5px,3.5vw,15px)}.ask-feed{padding:20px 16px 24px}}
+@media(max-width:400px){.qs li{white-space:normal}.feed-me{width:46%;bottom:-40%}}
 
 /* 4 join */
 .join{min-height:80vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding-top:80px;padding-bottom:80px;background:var(--surface);border-top:1px solid var(--line)}
@@ -327,6 +335,14 @@ const lvColor = (n: number) => `var(--lv${n})`;
 .terms li{padding-left:22px;position:relative}
 .terms li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--lv1)}
 .terms a{color:var(--lv2);font-weight:700}
+
+/* 1列になる幅では、見出しを画面幅に合わせて伸縮させる（タブレットで小さすぎ、320幅で行末が1字だけ落ちていた） */
+@media(max-width:860px){
+  .home-hero h1{font-size:clamp(26px,5.2vw,44px)}
+  .act h2,.earn h2,.ask h2,.join h2{font-size:clamp(22px,6.4vw,40px)}
+  .panel h2,.panel.main h2{font-size:clamp(24px,4.6vw,34px)}
+  .panel p{font-size:clamp(14px,2vw,16px)}
+}
 
 /* ambient motion: always on, quiet, only on buddies and props */
 .bot-eye{animation:blink 5.2s infinite;transform-box:fill-box;transform-origin:center}
@@ -372,7 +388,15 @@ const lvColor = (n: number) => `var(--lv${n})`;
         panels.forEach((el) => el.classList.toggle('on', Number(el.dataset.k) === k));
       }
     };
+    // 文の欄の高さを、いちばん長い段の中身に合わせる（幅・高さで折り返しが変わるので測る）
+    const fit = () => {
+      const th = Math.max(...panels.map((el) => [...el.children].reduce((b, c) => Math.max(b, (c as HTMLElement).offsetTop + (c as HTMLElement).offsetHeight), 0)));
+      stage.style.setProperty('--th', `${Math.ceil(th)}px`);
+    };
     addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', fit);
+    document.fonts?.ready.then(fit);
+    fit();
     onScroll();
   }
 </script>

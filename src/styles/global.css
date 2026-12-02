@@ -2,7 +2,7 @@
    ヘッダー・フッター・記事の一覧と本文を作る。正本は 2026-12-02_design-plan と brief.md。
    - 色はLvの3色と、地 #f6f7f9・文字 #172433。Lvの色はそのLvのことを表すときだけ使う
    - 英字の小さなラベル、通し番号、矢印の飾りは使わない
-   - 左右の余白はトップの .pad と同じ --gutter */
+   - 左右の余白はトップの .pad と同じ --gutter（中身の幅の上限もここで決まる） */
 
 :root {
   color-scheme: light;
@@ -21,7 +21,9 @@
   --lv1-text: #17703c;
   --lv3-text: #a8550f;
   --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
-  --gutter: clamp(16px, 5vw, 72px);
+  /* 左右の余白。中身の幅は 1296px（1440幅で余白72px）を上限にし、それより広い画面では真ん中に寄せる。
+     % は使う場所の包含ブロックの幅で解決されるので、padding-inline に使う */
+  --gutter: max(clamp(16px, 5vw, 72px), calc((100% - 1296px) / 2));
   --ease: cubic-bezier(.65, 0, .35, 1);
 }
 
