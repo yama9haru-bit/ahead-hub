@@ -38,11 +38,15 @@ bash scripts/check.sh   # 公開前ゲート(禁止語・外部リソース・ba
 
 ## SNS・連絡先を追加する
 
-SNS・連絡先の追加は `src/site.config.mjs` の1ファイル編集だけで行えます。`socials` に `{ label, url }` を追加するとヘッダーとフッターにリンクが表示され、`discordInviteUrl` と `contactEmail` に値を入れると参加リンクとメールアドレスが表示されます。値が `null` の項目は準備中の文面が表示されます。
+SNS・連絡先の追加は `src/site.config.mjs` の1ファイル編集だけで行えます。`socials` に `{ label, url }` を追加するとヘッダーとフッターにリンクが表示されます。参加の連絡先は `contactUrl`（代表窓口）で、トップの「まずは、Lv1から。」の「代表に連絡する」とフッターの「代表窓口」に出ます。Discordの招待リンクはサイトに載せません（2026-12-02 本人判断）。
 
 ## 統合記事フィード・タグ絞り込み
 
-`/articles/` で3コレクション横断の新着順フィードを見られる(`src/pages/articles/index.astro`)。`/articles/tags/<tag>/`(`src/pages/articles/tags/[tag]/index.astro`)でタグ絞り込みページが固定語彙の数だけ静的生成される。ヘッダーnav・トップページの主導線はここに向いている。既存の `/notes` `/news` `/reports` のURL・ページ自体は維持している。
+`/articles/` で3コレクション横断の新着順フィードを見られる(`src/pages/articles/index.astro`)。`/articles/tags/<tag>/`(`src/pages/articles/tags/[tag]/index.astro`)でタグ絞り込みページが固定語彙の数だけ静的生成される。ヘッダーの「記事」とトップの「記事をすべて見る」はここに向いている。種類ごとの一覧 `/notes` `/news` `/reports` は2026-12-02に廃止し、この一覧へ転送している（各記事のURL `/<種類>/<slug>` はそのまま）。
+
+## ページの構成（2026-12-02〜）
+
+トップ（`src/pages/index.astro`）が本体で、ナビはトップ内の節（`#lv` レベル、`#act` 活動、`#join` 参加）と記事だけ。AHEADとは・活動・メンバー・参加する・お問い合わせのページは廃止し、古いURLは `src/layouts/Redirect.astro` でトップの節へ転送している。
 
 各記事末尾には、同タグ一致数→同カテゴリ→日付降順で決定的に選ぶ「次に読む」3本(`src/lib/articles.ts`の`relatedArticles`)と、Xシェアリンクが出る。
 
@@ -54,7 +58,9 @@ SNS・連絡先の追加は `src/site.config.mjs` の1ファイル編集だけ�
 
 - 色・レイアウト・レスポンシブ調整: `src/styles/global.css`
 - 共通ヘッダー・フッター・SEO/OGP: `src/layouts/Layout.astro`
-- ページ本文: `src/pages/`
+- ページ本文: `src/pages/`（トップの見た目と動きは `index.astro` のページ内CSS）
+- 記事ページの本体: `src/components/ArticleView.astro`（3種類の `[slug].astro` から呼ぶ）
+- 廃止したページの転送: `src/layouts/Redirect.astro`
 - 記事本文: `src/content/reports/` `src/content/notes/` `src/content/news/`
 - 記事カード・関連記事・タグ語彙などの共通ロジック: `src/lib/`
 - 記事カードUI: `src/components/ArticleCard.astro` / `src/components/ArticleFooter.astro`

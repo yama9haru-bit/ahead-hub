@@ -14,7 +14,7 @@
 import { mkdirSync, existsSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { loadAllArticles } from './lib/frontmatter.mjs';
-import { CATEGORY_COLORS, PALETTE } from '../src/lib/category-meta.mjs';
+import { PALETTE } from '../src/lib/category-meta.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const COVERS_DIR = `${ROOT}public/images/covers`;
@@ -54,8 +54,7 @@ function wrapTitle(title, maxCharsPerLine = 15, maxLines = 3) {
   return lines;
 }
 
-function buildSvg({ title, tags, category }) {
-  const meta = CATEGORY_COLORS[category];
+function buildSvg({ title, tags }) {
   const titleLines = wrapTitle(title);
   const titleFontSize = 60;
   const titleLineHeight = 76;
@@ -65,45 +64,29 @@ function buildSvg({ title, tags, category }) {
     .map((line, i) => `<tspan x="88" y="${titleStartY + i * titleLineHeight}">${escapeXml(line)}</tspan>`)
     .join('');
 
-  // タグチップ(最大4個、タイトル行数に応じてY位置を下げる)
-  const chipY = titleStartY + titleLines.length * titleLineHeight + 46;
+  // タグ（最大4個、タイトル行数に応じてY位置を下げる）。トップの吹き出しと同じ、白地に濃紺の線
+  const chipY = titleStartY + titleLines.length * titleLineHeight + 40;
   let chipX = 88;
-  const chipTags = tags.slice(0, 4);
-  const chips = chipTags
+  const chips = tags
+    .slice(0, 4)
     .map((tag) => {
       const label = `#${tag}`;
-      const w = Array.from(label).length * 15 + 34;
+      const w = Array.from(label).length * 17 + 36;
       const svg = `
-        <rect x="${chipX}" y="${chipY}" width="${w}" height="40" rx="20" fill="rgba(167,139,250,0.14)" stroke="rgba(167,139,250,0.4)" stroke-width="1"/>
-        <text x="${chipX + w / 2}" y="${chipY + 26}" text-anchor="middle" font-family="Hiragino Sans, -apple-system, sans-serif" font-size="17" fill="${PALETTE.text}">${escapeXml(label)}</text>`;
+        <rect x="${chipX}" y="${chipY}" width="${w}" height="42" rx="21" fill="${PALETTE.surface}" stroke="${PALETTE.text}" stroke-width="3"/>
+        <text x="${chipX + w / 2}" y="${chipY + 28}" text-anchor="middle" font-family="Hiragino Sans, -apple-system, sans-serif" font-size="18" font-weight="700" fill="${PALETTE.text}">${escapeXml(label)}</text>`;
       chipX += w + 12;
       return svg;
     })
     .join('');
 
+  // 種類名はカード側のバッジが出すので、絵には入れない。右下に相棒（サイトの #bot と同じ形）を置く
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-    <defs>
-      <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="${PALETTE.heroStart}"/>
-        <stop offset="100%" stop-color="${PALETTE.bg}"/>
-      </linearGradient>
-      <radialGradient id="glow" cx="85%" cy="10%" r="60%">
-        <stop offset="0%" stop-color="${meta.hex}" stop-opacity="0.22"/>
-        <stop offset="100%" stop-color="${meta.hex}" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#bgGrad)"/>
-    <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#glow)"/>
-    <rect x="0" y="0" width="${WIDTH}" height="6" fill="${meta.hex}"/>
-
-    <!-- カテゴリラベルはカード側のHTMLバッジ(showCategoryBadge)が担当するため、
-         生成画像側は色帯のみでカテゴリを示し、テキストの二重掲載を避ける。 -->
+    <rect width="${WIDTH}" height="${HEIGHT}" fill="${PALETTE.lv2Tint}"/>
     <text font-family="Hiragino Sans, -apple-system, sans-serif" font-size="${titleFontSize}" font-weight="800" fill="${PALETTE.text}">${titleTspans}</text>
-
     ${chips}
-
-    <text x="88" y="${HEIGHT - 56}" font-family="Hiragino Sans, -apple-system, sans-serif" font-size="20" font-weight="800" letter-spacing="2" fill="${PALETTE.muted}">AHEAD</text>
-    <text x="${WIDTH - 88}" y="${HEIGHT - 56}" text-anchor="end" font-family="Hiragino Sans, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="2" fill="${meta.hex}">${escapeXml(meta.label)}</text>
+    <g transform="translate(930 340) scale(2.1)"><circle cx="50" cy="50" r="48" fill="${PALETTE.lv2}"/><ellipse cx="35" cy="42" rx="6.5" ry="11" fill="#fff"/><ellipse cx="63" cy="42" rx="6.5" ry="11" fill="#fff"/></g>
+    <text x="88" y="${HEIGHT - 56}" font-family="Hiragino Sans, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="2" fill="${PALETTE.text}">AHEAD</text>
   </svg>`;
 }
 
@@ -128,7 +111,6 @@ async function main() {
     const svg = buildSvg({
       title: article.data.title ?? article.slug,
       tags: article.data.tags ?? [],
-      category: article.collection,
     });
     const png = await sharp(Buffer.from(svg))
       .png({ compressionLevel: 9, palette: true })

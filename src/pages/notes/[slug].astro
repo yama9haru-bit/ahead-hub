@@ -1,48 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import ArticleFooter from '../../components/ArticleFooter.astro';
-import { resolveCoverPath } from '../../lib/covers';
-import { getAllArticles, relatedArticles } from '../../lib/articles';
+import { getCollection } from 'astro:content';
+import ArticleView from '../../components/ArticleView.astro';
 
 export async function getStaticPaths() {
-  const notes = await getCollection('notes');
-  return notes.map((note) => ({
-    params: { slug: note.id },
-    props: { note },
-  }));
+  const entries = await getCollection('notes');
+  return entries.map((item) => ({ params: { slug: item.id }, props: { item } }));
 }
 
-const { note } = Astro.props;
-const { Content } = await render(note);
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
-
-const cover = resolveCoverPath(base, note);
-const ogImage = Astro.site ? new URL(cover, Astro.site).toString() : cover;
-const shareUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.toString();
-
-const allArticles = await getAllArticles();
-const related = relatedArticles(allArticles, { collection: 'notes', id: note.id, tags: note.data.tags }, 3);
+const { item } = Astro.props;
 ---
 
-<Layout title={note.data.title} description={note.data.description} ogImage={ogImage} ogType="article">
-  <section class="page-hero page-hero-article">
-    <div class="container">
-      <a class="back-link" href={`${base}notes`}><span aria-hidden="true">←</span> Notes一覧に戻る</a>
-      <span class="eyebrow">NOTE / AI KNOWLEDGE</span>
-      <h1 class="page-title">{note.data.title}</h1>
-      <time class="article-date" datetime={note.data.date.toISOString()}>{formatDate(note.data.date)}</time>
-      <p class="lead">{note.data.description}</p>
-    </div>
-  </section>
-  <section class="section article-section">
-    <div class="container">
-      <article class="article-body">
-        <Content />
-      </article>
-      <ArticleFooter collection="notes" id={note.id} title={note.data.title} tags={note.data.tags} shareUrl={shareUrl} related={related} />
-    </div>
-  </section>
-</Layout>
+<ArticleView collection="notes" item={item} />

@@ -1,0 +1,28 @@
+---
+// 廃止したページの転送。トップを本体にしたので、古いURLはトップの節か記事の一覧へ送る（2026-12-02）。
+// 外で共有された古いリンクを404にしないために残す。
+interface Props {
+  /** base からの相対パス。例: '#join'、'articles' */
+  to: string;
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const href = `${base}${Astro.props.to}`;
+const canonical = Astro.site ? new URL(href, Astro.site).toString() : href;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0;url=${href}`} />
+    <link rel="canonical" href={canonical} />
+    <title>移動しました | AHEAD</title>
+    <script is:inline define:vars={{ href }}>location.replace(href);</script>
+  </head>
+  <body>
+    <p>このページは移動しました。<a href={href}>AHEADのページへ</a></p>
+  </body>
+</html>

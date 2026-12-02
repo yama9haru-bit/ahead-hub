@@ -4,10 +4,10 @@
 //  「無ければ生成」で必ず作るため、この2段で全記事に画像が確定する)
 export type ArticleCollection = 'reports' | 'notes' | 'news';
 
-export const CATEGORY_META: Record<ArticleCollection, { label: string; color: string; path: string }> = {
-  reports: { label: 'REPORTS', color: 'var(--purple)', path: 'reports' },
-  notes: { label: 'NOTES', color: 'var(--cyan)', path: 'notes' },
-  news: { label: 'NEWS', color: 'var(--green)', path: 'news' },
+export const CATEGORY_META: Record<ArticleCollection, { label: string; path: string }> = {
+  reports: { label: '活動報告', path: 'reports' },
+  notes: { label: 'AIノート', path: 'notes' },
+  news: { label: 'お知らせ', path: 'news' },
 };
 
 type ArticleLike = { id: string; data: { image?: string } };

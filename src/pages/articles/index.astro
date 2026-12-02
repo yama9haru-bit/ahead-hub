@@ -2,43 +2,56 @@
 import Layout from '../../layouts/Layout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getAllArticles } from '../../lib/articles';
-import { ALLOWED_TAGS, TAG_SLUGS } from '../../site.config.mjs';
+import { resolveCoverPath, CATEGORY_META } from '../../lib/covers';
+import { TAG_SLUGS } from '../../site.config.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const articles = await getAllArticles();
+// 最新の1件だけ大きく、ほかは一覧で弱く（brief.md「情報の強弱」）
+const [latest, ...rest] = articles;
+const formatDate = (d: Date) =>
+  new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(d).replaceAll('/', '.');
 ---
 
-<Layout title="記事" description="AHEADの活動報告・お知らせ・AI活用ノートをまとめて新着順で読める記事フィードです。">
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">ARTICLES</span>
-      <h1 class="page-title">すべての記事を、<span class="gradient-text">新着順で。</span></h1>
-      <p class="lead">活動報告・お知らせ・AI活用ノートを横断した記事フィード。気になるタグで絞り込むこともできます。</p>
-    </div>
-  </section>
+<Layout title="記事" description="AHEADの活動報告・お知らせ・AIノートを新しい順にまとめています。">
+  <div class="page">
+    <header class="page-head">
+      <svg class="page-bot" viewBox="0 0 100 100" aria-hidden="true"><use href="#bot" /></svg>
+      <h1>記事</h1>
+      <p class="lead">活動の報告、お知らせ、AIのノート。新しい順に並べています。</p>
+    </header>
 
-  <section class="section">
-    <div class="container">
-      <nav class="tag-filter-bar" aria-label="タグで絞り込み">
-        {ALLOWED_TAGS.map((tag) => (
-          <a class="tag-filter-chip" href={`${base}articles/tags/${TAG_SLUGS[tag]}/`}>#{tag}</a>
-        ))}
-      </nav>
+    {latest && (
+      <article class="feature">
+        <img src={resolveCoverPath(base, { id: latest.id, data: { image: latest.image } })} alt="" width="1200" height="630" />
+        <div>
+          <p class="article-meta"><span class="kind">{CATEGORY_META[latest.collection].label}</span><time datetime={latest.date.toISOString()}>{formatDate(latest.date)}</time></p>
+          <h2><a class="note-card-stretched-link" href={`${base}${latest.collection}/${latest.id}`}>{latest.title}</a></h2>
+          <p>{latest.description}</p>
+          {latest.tags.length > 0 && (
+            <ul class="note-card-tags">
+              {latest.tags.map((tag) => (
+                <li><a class="tag-chip" href={`${base}articles/tags/${TAG_SLUGS[tag]}/`}>#{tag}</a></li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </article>
+    )}
 
-      <div class="note-grid">
-        {articles.map((article) => (
-          <ArticleCard
-            collection={article.collection}
-            id={article.id}
-            title={article.title}
-            description={article.description}
-            date={article.date}
-            tags={article.tags}
-            image={article.image}
-            showCategoryBadge
-          />
-        ))}
-      </div>
+    <div class="note-grid">
+      {rest.map((article) => (
+        <ArticleCard
+          collection={article.collection}
+          id={article.id}
+          title={article.title}
+          description={article.description}
+          date={article.date}
+          tags={article.tags}
+          image={article.image}
+          showCategoryBadge
+        />
+      ))}
     </div>
-  </section>
+  </div>
 </Layout>

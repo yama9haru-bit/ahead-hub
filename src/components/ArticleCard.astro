@@ -29,12 +29,12 @@ const formatDate = (d: Date) =>
 <article class="note-card">
   <div class="note-card-media">
     <img src={cover} alt="" loading="lazy" width="1200" height="630" />
-    {showCategoryBadge && (
-      <span class="note-card-category" style={`--category-color:${category.color}`}>{category.label}</span>
-    )}
   </div>
   <div class="note-card-body">
-    <time class="note-card-date" datetime={date.toISOString()}>{formatDate(date)}</time>
+    <p class="article-meta">
+      {showCategoryBadge && <span class="kind">{category.label}</span>}
+      <time class="note-card-date" datetime={date.toISOString()}>{formatDate(date)}</time>
+    </p>
     <h3 class="note-card-title"><a class="note-card-stretched-link" href={href}>{title}</a></h3>
     <p class="note-card-description">{description}</p>
     {tags.length > 0 && (

@@ -3,7 +3,6 @@ title: "第2回 LLC(Leaders Learning Course)参加者募集!"
 date: 2026-07-18
 description: "本気でAIを学びたい人、集まれ。1ヶ月でAIスキルを一気に加速する集中プログラムの参加者を募集します。"
 tags: ["告知", "勉強会"]
-image: "/images/llc-2026-flyer.jpg"
 ---
 
 ![LLC(Leaders Learning Course)募集チラシ](/ahead-hub/images/llc-2026-flyer.jpg)

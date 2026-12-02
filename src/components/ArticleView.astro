@@ -1,0 +1,49 @@
+---
+// 記事ページの本体。reports / notes / news の [slug].astro から共通で呼ぶ。
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ArticleFooter from './ArticleFooter.astro';
+import { resolveCoverPath, CATEGORY_META, type ArticleCollection } from '../lib/covers';
+import { getAllArticles, relatedArticles } from '../lib/articles';
+
+interface Props {
+  collection: ArticleCollection;
+  item: CollectionEntry<ArticleCollection>;
+}
+
+const { collection, item } = Astro.props;
+const { Content } = await render(item);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date).replaceAll('/', '.');
+
+const cover = resolveCoverPath(base, item);
+// 本文の先頭に同じ画像がある記事（チラシなど）では、見出しの横に重ねて出さない
+const showCover = !(item.data.image && item.body?.includes(item.data.image));
+const ogImage = Astro.site ? new URL(cover, Astro.site).toString() : cover;
+const shareUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.toString();
+
+const allArticles = await getAllArticles();
+const related = relatedArticles(allArticles, { collection, id: item.id, tags: item.data.tags }, 3);
+---
+
+<Layout title={item.data.title} description={item.data.description} ogImage={ogImage} ogType="article">
+  <div class="page">
+    <a class="back-link" href={`${base}articles`}>記事の一覧へ</a>
+    <header class:list={['article-head', { 'no-cover': !showCover }]}>
+      <div>
+        <p class="article-meta">
+          <span class="kind">{CATEGORY_META[collection].label}</span>
+          <time datetime={item.data.date.toISOString()}>{formatDate(item.data.date)}</time>
+        </p>
+        <h1>{item.data.title}</h1>
+        <p class="lead">{item.data.description}</p>
+      </div>
+      {showCover && <img class="article-cover" src={cover} alt="" width="1200" height="630" />}
+    </header>
+    <article class="article-body">
+      <Content />
+    </article>
+    <ArticleFooter collection={collection} id={item.id} title={item.data.title} tags={item.data.tags} shareUrl={shareUrl} related={related} />
+  </div>
+</Layout>

@@ -18,41 +18,30 @@ const articles = allArticles.filter((article) => article.tags.includes(tag));
 ---
 
 <Layout title={`#${tag}`} description={`「${tag}」タグが付いたAHEADの記事一覧です。`}>
-  <section class="page-hero">
-    <div class="container">
-      <a class="back-link" href={`${base}articles`}><span aria-hidden="true">←</span> 記事一覧に戻る</a>
-      <span class="eyebrow">TAG</span>
-      <h1 class="page-title">#<span class="gradient-text">{tag}</span></h1>
+  <div class="page">
+    <a class="back-link" href={`${base}articles`}>記事の一覧へ</a>
+    <header class="page-head">
+      <h1>#{tag}</h1>
       <p class="lead">「{tag}」が付いた記事、{articles.length}件。</p>
-    </div>
-  </section>
+    </header>
 
-  <section class="section">
-    <div class="container">
-      <nav class="tag-filter-bar" aria-label="タグで絞り込み">
-        {ALLOWED_TAGS.map((t) => (
-          <a class:list={['tag-filter-chip', { 'is-active': t === tag }]} href={`${base}articles/tags/${TAG_SLUGS[t]}/`}>#{t}</a>
+    {articles.length > 0 ? (
+      <div class="note-grid">
+        {articles.map((article) => (
+          <ArticleCard
+            collection={article.collection}
+            id={article.id}
+            title={article.title}
+            description={article.description}
+            date={article.date}
+            tags={article.tags}
+            image={article.image}
+            showCategoryBadge
+          />
         ))}
-      </nav>
-
-      {articles.length > 0 ? (
-        <div class="note-grid">
-          {articles.map((article) => (
-            <ArticleCard
-              collection={article.collection}
-              id={article.id}
-              title={article.title}
-              description={article.description}
-              date={article.date}
-              tags={article.tags}
-              image={article.image}
-              showCategoryBadge
-            />
-          ))}
-        </div>
-      ) : (
-        <p class="join-pending">このタグの記事はまだありません。</p>
-      )}
-    </div>
-  </section>
+      </div>
+    ) : (
+      <p class="lead">このタグの記事はまだありません。</p>
+    )}
+  </div>
 </Layout>

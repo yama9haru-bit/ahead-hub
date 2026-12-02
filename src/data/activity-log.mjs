@@ -5,8 +5,8 @@ export const activityLog = [
   { date: '2026.09', kind: 'LLC', title: '第2回LLC：自分の仕事をエージェントに任せる1週間', lv: [2] },
   { date: '2026.08', kind: 'コミュニティ', title: 'Discordにレベル制を導入', lv: [1, 2, 3] },
   { date: '2026.08', kind: '教材', title: 'エージェント基礎 7日間テキスト', lv: [2] },
-  { date: '2026.08.03', kind: '記事', title: 'AIノート「モデル選びから環境づくりへ」', lv: [3], href: 'notes/model-to-harness-lv2-lv3' },
-  { date: '2026.07.18', kind: '告知', title: '第2回LLC 参加者募集', lv: [2], href: 'news/llc-2026-recruit' },
+  { date: '2026.08.03', kind: 'AIノート', title: '「モデル選びから環境づくりへ」', lv: [3], href: 'notes/model-to-harness-lv2-lv3' },
+  { date: '2026.07.18', kind: 'LLC', title: '第2回LLC 参加者募集', lv: [2], href: 'news/llc-2026-recruit' },
   { date: '2026.06.21', kind: '総会', title: '第2回総会', lv: [1, 2, 3], href: 'reports/second-general-meeting' },
   { date: '2026.06.18', kind: '総会', title: '第1回総会', lv: [1, 2, 3], href: 'reports/first-general-meeting' },
 ];

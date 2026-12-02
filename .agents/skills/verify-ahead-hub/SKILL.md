@@ -33,7 +33,7 @@ cd ~/projects/ahead-hub
 - `verify.sh page <サイト内パス> <ラベル>`：ページを開き、描画後のDOMを `<ラベル>.html`、画面を `<ラベル>.png` に保存する。パスは `/ahead-hub/` から始める。
 - `verify.sh link <開いたページのラベル> <リンクの表示文字列> <新しいラベル>`：開いたページの中から、表示文字列が完全に一致するリンクを探し、その移動先を開く。利用者がそのリンクを押したのと同じ移動になる。同じ文字列のリンクが複数あれば最初のもの（ヘッダーなど上にある方）が使われる。サイト外へのリンクは拒否する。
 
-判定は保存したDOMに対して行う。手がかりにするのは、`aria-label`（`メインナビゲーション`、`タグで絞り込み`、`この記事のタグ`、`次に読む`）、クラス名（`note-card-stretched-link`、`tag-filter-chip is-active`、`share-x-link`、`join-pending`、`contact-email-link`）、見出しの文字列。座標や要素の順番には頼らない。手順は機能ごとに [features/README.md](features/README.md) にある。
+判定は保存したDOMに対して行う。手がかりにするのは、`aria-label`（`メインナビゲーション`、`この記事のタグ`、`次に読む`）、クラス名（`note-card-stretched-link`、`tag-chip`、`share-x-link`）、id（トップの `lv`・`act`・`join`）、見出しの文字列。座標や要素の順番には頼らない。手順は機能ごとに [features/README.md](features/README.md) にある。
 
 ## 証拠
 
