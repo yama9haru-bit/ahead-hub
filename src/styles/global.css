@@ -90,7 +90,8 @@ img { max-width: 100%; }
 }
 
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
-.brand-bot { width: 28px; height: 28px; color: var(--lv2); flex: 0 0 auto; overflow: visible; }
+/* ロゴは角帽の相棒（ファビコン・Discordのアイコンと同じ形。2026-12-03 本人判断）。角帽の分だけ少し上に出す */
+.brand-icon { width: 38px; height: 38px; margin-top: -6px; flex: 0 0 auto; }
 .brand-word { color: var(--ink); font-weight: 900; letter-spacing: .06em; }
 
 .site-nav { display: flex; justify-content: flex-end; gap: 4px; }
@@ -243,6 +244,7 @@ img { max-width: 100%; }
 }
 
 @media (max-width: 820px) {
+  .brand-icon { margin-top: 0; }
   .header-inner { min-height: 64px; grid-template-columns: auto auto; justify-content: space-between; gap: 0 12px; }
   .site-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; margin: 0 -12px; padding-bottom: 8px; }
   .header-actions { grid-column: 2; grid-row: 1; }

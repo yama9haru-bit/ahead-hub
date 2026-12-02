@@ -74,7 +74,7 @@ const isCurrent = (path: string) =>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={base} aria-label="AHEAD ホーム">
-          <svg class="brand-bot" viewBox="0 0 100 100" aria-hidden="true"><use href="#bot"/></svg>
+          <img class="brand-icon" src={`${base}images/ahead-icon-96.png`} alt="" width="38" height="38" />
           <span class="brand-word">{siteConfig.name}</span>
         </a>
 
@@ -111,7 +111,7 @@ const isCurrent = (path: string) =>
       <div class="container footer-grid">
         <div>
           <a class="brand footer-brand" href={base} aria-label="AHEAD ホーム">
-            <svg class="brand-bot" viewBox="0 0 100 100" aria-hidden="true"><use href="#bot"/></svg>
+            <img class="brand-icon" src={`${base}images/ahead-icon-96.png`} alt="" width="38" height="38" />
             <span class="brand-word">{siteConfig.name}</span>
           </a>
           <p class="footer-copy">{siteConfig.tagline}</p>
