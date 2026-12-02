@@ -317,9 +317,13 @@ const lvColor = (n: number) => `var(--lv${n})`;
 .ask-feed{position:relative;background:var(--lv1-tint);border-radius:28px;padding:26px 26px 30px 26px}
 .feed-cap{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--lv1-text)}
 .qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:12px;position:relative;z-index:2}
-.qs li{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--ink);border-radius:20px 20px 4px 20px;padding:9px 16px;font-weight:700;font-size:clamp(13px,1.15vw,15px);line-height:1.5;white-space:nowrap;max-width:100%;opacity:0;animation:ask 16s var(--ease) infinite;animation-delay:calc(var(--i) * 2s)}
+.qs li{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--ink);border-radius:20px 20px 4px 20px;padding:9px 16px;font-weight:700;font-size:clamp(13px,1.15vw,15px);line-height:1.5;white-space:nowrap;max-width:100%;opacity:0;transform:translateY(16px);transform-origin:right center;transition:opacity .45s var(--ease),transform .55s var(--spring)}
+/* 下へスクロールするのに合わせて1つずつ増える（.in はスクリプトが付ける。一度出たら消さない） */
+.qs li.in{opacity:1;transform:none}
+/* 全部出たら、1つずつ順番に左へ少しずれて大きくなり、戻る（本人の指定：消して出し直すのではなく、アピールする動き） */
+.qs.done li{animation:nudge 11.2s var(--spring) infinite;animation-delay:calc(var(--i) * 1.4s)}
 .qs .dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
-@keyframes ask{0%{opacity:0;transform:translateY(16px)}3%{opacity:1;transform:none}88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes nudge{0%,11%,100%{transform:none;box-shadow:none}4%,7%{transform:translateX(-14px) scale(1.07);box-shadow:4px 4px 0 var(--ink)}}
 .feed-me{position:absolute;left:-2%;bottom:-52%;width:38%;z-index:1}
 .feed-me img{width:100%}
 @media(max-width:860px){.ask{grid-template-columns:minmax(0,1fr)}.qs li{font-size:clamp(12.5px,3.5vw,15px)}.ask-feed{padding:20px 16px 24px}}
@@ -364,7 +368,7 @@ const lvColor = (n: number) => `var(--lv${n})`;
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   .hero-art .hb{opacity:1;transform:none}
-  .qs li{opacity:1}
+  .qs li{opacity:1;transform:none}
 }
 
 </style>
@@ -398,5 +402,27 @@ const lvColor = (n: number) => `var(--lv${n})`;
     document.fonts?.ready.then(fit);
     fit();
     onScroll();
+  }
+
+  // 質問のフィード：フィードが画面の下から上がってくるのに合わせて、質問を1つずつ出す。全部出たら .done で順番にアピールする
+  const feedList = document.querySelector<HTMLElement>('.ask-feed .qs');
+  if (feedList) {
+    const items = [...feedList.querySelectorAll<HTMLElement>('li')];
+    let shown = 0;
+    const onFeed = () => {
+      const r = feedList.getBoundingClientRect();
+      // リストの上端が画面の高さの90%に来たら出し始め、30%に来たら全部出す
+      const p = clamp((innerHeight * 0.9 - r.top) / (innerHeight * 0.6), 0, 1);
+      const n = Math.ceil(p * items.length);
+      if (n <= shown) return;
+      shown = n;
+      items.forEach((li, i) => li.classList.toggle('in', i < shown));
+      if (shown === items.length) {
+        removeEventListener('scroll', onFeed);
+        setTimeout(() => feedList.classList.add('done'), 700);
+      }
+    };
+    addEventListener('scroll', onFeed, { passive: true });
+    onFeed();
   }
 </script>
